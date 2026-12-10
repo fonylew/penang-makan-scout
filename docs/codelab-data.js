@@ -8,28 +8,18 @@ export const CODELAB_STEPS = [
         type: "hero",
         src: "./assets/penang-makan-scout.jpg",
         alt: "Penang Makan Scout robot mascot exploring George Town shophouses with a bowl of Penang prawn mee and map",
-        html: `<p>Welcome to <strong>DevFest George Town 2026</strong> at <strong>Block M, TAR UMT Penang Branch</strong>!</p><p>In this hands-on workshop, you will build <strong>Penang Makan Scout</strong> - a guarded multi-agent AI concierge powered by <strong>Gemini 4 Hydrogen (<code>gemini-4-hydrogen</code>)</strong>, scaffolded with <strong>Agents CLI + Antigravity (<code>agy</code>)</strong>, deployed to <strong>Agent Runtime</strong>, and wired to a live <strong>Telegram Bot on Cloud Run</strong>.</p>`
-      },
-      {
-        type: "callout",
-        variant: "info",
-        title: "Workshop Pillars",
-        html: `We follow the 4 pillars from the slides: <strong>Build</strong> (ADK 2.0 + <code>gemini-4-hydrogen</code> + <code>agents-cli</code>) &rarr; <strong>Evaluate</strong> (LLM-as-judge guardrails) &rarr; <strong>Scale</strong> (Agent Runtime + Cloud Run Telegram Gateway) &rarr; <strong>Govern &amp; Observe</strong> (Agent Registry, Cloud Trace &amp; BigQuery Agent Analytics).`
+        html: `<p>Welcome to <strong>DevFest George Town 2026</strong> (Block M, TAR UMT Penang)!</p><p>Build <strong>Penang Makan Scout</strong>: a guarded multi-agent AI concierge powered by <strong>Gemini 4 Hydrogen</strong>, scaffolded with <strong>Agents CLI</strong>, deployed to <strong>Agent Runtime</strong>, and connected to <strong>Telegram on Cloud Run</strong>.</p>`
       },
       {
         type: "h2",
-        text: "Core Toolkit (Official Websites)"
-      },
-      {
-        type: "p",
-        html: `This lab uses <strong>Antigravity</strong> - or <strong>any AI coding agent of your choice</strong> (Gemini CLI, Claude Code, Codex, Cursor, etc.) - paired with <strong>Agents CLI</strong> and <strong>ADK</strong>:`
+        text: "Core Toolkit (Works with Any Coding Agent)"
       },
       {
         type: "toolkit",
         items: [
           {
             name: "Agents CLI",
-            desc: "CLI and 7 open-standard Agent Skills that guide any coding agent through scaffolding, running, evaluating, deploying, and observing Google Cloud agents.",
+            desc: "CLI + 7 open-standard Agent Skills for scaffolding, evaluating, deploying, and observing Google Cloud agents.",
             links: [
               { label: "Official Docs", url: "https://google.github.io/agents-cli/" },
               { label: "GitHub", url: "https://github.com/google/agents-cli" }
@@ -37,17 +27,17 @@ export const CODELAB_STEPS = [
           },
           {
             name: "ADK (Agent Development Kit)",
-            desc: "Google's open-source framework (Python & Go) for building modular multi-agent systems, tools, deterministic guardrails, graph workflows, and A2A services.",
+            desc: "Open-source framework (Python & Go) for multi-agent orchestration, tools, guardrails, and A2A services.",
             links: [
               { label: "adk.dev", url: "https://adk.dev/" }
             ]
           },
           {
             name: "Google Antigravity",
-            desc: "Google's agentic IDE, CLI (agy), and SDK - install locally or launch directly inside Google Cloud Console via Cloud Shell Editor with zero local setup.",
+            desc: "Agentic IDE & CLI (agy) available locally or in Cloud Shell. You can also use Claude Code, Codex, or Gemini CLI.",
             links: [
               { label: "antigravity.google", url: "https://antigravity.google/" },
-              { label: "Open Cloud Shell Editor", url: "https://shell.cloud.google.com/?show=ide" }
+              { label: "Cloud Shell Editor", url: "https://shell.cloud.google.com/?show=ide" }
             ]
           }
         ]
@@ -58,106 +48,49 @@ export const CODELAB_STEPS = [
       },
       {
         type: "p",
-        html: `<strong>Gemini in a browser is a personal assistant for ad-hoc chat. A custom agent built with ADK and Agents CLI is production software.</strong> While plain Gemini can answer general questions, production systems require deep customization, deterministic control, and enterprise governance:`
+        html: `<strong>Gemini Chat is for humans. A custom agent is production software</strong> with private integrations, deterministic control, and governance:`
       },
       {
         type: "table",
         caption: "Plain Gemini Chat vs. Custom Production Agent (ADK + Agents CLI)",
         headers: ["Production Need", "Plain Gemini Chat", "Custom Agent (ADK + Agents CLI)"],
         rows: [
-          ["Private Data & Real Actions", "Limited to public web or manual copy-paste by a human.", "Connects securely to private DBs, ERPs, POS, CRMs, and internal MCP servers with scoped Agent Identity and IAM, and executes real actions."],
-          ["Deterministic Guardrails", "Prompt instructions can drift or be bypassed.", "Runs deterministic Python/Go callbacks (before_model_callback / before_tool_callback) before Gemini or tools execute to enforce hard policies and human approvals."],
-          ["Repeatable Quality (CI/CD)", "Manual vibe checks with no regression safety net.", "Automated agents-cli eval run gates every commit with LLM-as-judge rubrics and pass/fail thresholds."],
-          ["Custom Channels & Triggers", "Forces users into a browser chat tab.", "Deploys directly into Telegram, WhatsApp, Slack, mobile apps, or runs unattended at 2 AM on Cloud Pub/Sub and Eventarc triggers."],
-          ["Governance & Analytics", "Shadow AI with no visibility into cost, latency, or leaks.", "Full enterprise auditability via Agent Registry, Agent Gateway, Cloud Trace latency waterfalls, and BigQuery Agent Analytics."]
+          ["Private Data & Actions", "Public web or manual copy-paste only", "Private DBs, ERPs & MCP servers with scoped IAM"],
+          ["Hard Guardrails", "Prompt rules can drift or be bypassed", "Deterministic before_model_callback & approval gates"],
+          ["Repeatable Quality", "Manual vibe checks", "Automated agents-cli eval gates in CI/CD"],
+          ["Custom Channels", "Browser chat tab only", "Telegram, Slack, mobile apps, or 2 AM Pub/Sub triggers"],
+          ["Governance & Audits", "Shadow AI, no trace or logs", "Agent Registry, Cloud Trace & BigQuery Analytics"]
         ]
-      },
-      {
-        type: "callout",
-        variant: "tip",
-        title: "Real-World Production Examples",
-        html: `<strong>Penang E&amp;E / Factory SOPs:</strong> private yield and SOP troubleshooting under VPC-SC where proprietary data never leaves the enterprise boundary. <strong>2 AM On-Call SRE:</strong> triggered by a Cloud Monitoring alert to inspect logs and post an RCA + rollback button in Telegram. <strong>Fintech Refund Triage:</strong> auto-approves small refunds and enforces manager approval above RM 50 with full audit logs.`
       },
       {
         type: "h2",
-        text: "What You Will Build: Penang Makan Scout + DevFest Buddy"
-      },
-      {
-        type: "p",
-        html: `Our demo system (<code>penang-makan-scout</code>) combines Penang heritage food discovery with personalized <strong>DevFest George Town 2026</strong> event recommendations - protected by a strict <strong>Responsibility Guardrail</strong>.`
-      },
-      {
-        type: "agents",
-        items: [
-          {
-            name: "penang_concierge",
-            role: "Root Orchestrator · gemini-4-hydrogen",
-            desc: "Routes multi-part queries and enforces strict scope boundaries via before_model_callback so off-topic or prompt-injection requests are politely refused."
-          },
-          {
-            name: "makan_scout",
-            role: "Sub-Agent 1 · Food & Heritage",
-            desc: "Finds Penang & George Town hawker stalls, heritage kopitiams, and cafes near TAR UMT & Armenian Street (zero-key local tool + built-in Google Search & Google Maps grounding via AgentTool)."
-          },
-          {
-            name: "budget_vibe_guard",
-            role: "Sub-Agent 2 · Dietary & FX",
-            desc: "Filters ratings (>= 4.3), strictly enforces Halal / pork-free / vegetarian constraints, and fetches live exchange rates via Hexarate API."
-          },
-          {
-            name: "devfest_gt_buddy",
-            role: "Sub-Agent 3 · Event Buddy",
-            desc: "Grounded in the real December 12, 2026 DevFest George Town agenda to personalize tracks, flag parallel workshops, and share venue logistics."
-          }
-        ]
+        text: "Architecture Overview"
       },
       {
         type: "diagram",
         src: "./assets/architecture-diagram.svg",
         alt: "Google Cloud architecture diagram showing Telegram Bot sending webhooks to Cloud Run Telegram Gateway backed by Secret Manager and Artifact Registry, calling Vertex AI Agent Runtime running penang_concierge with Gemini 4 Hydrogen, a Responsibility Guardrail callback, and three sub-agents (makan_scout, budget_vibe_guard, devfest_gt_buddy), connected to Agent Registry, Cloud Trace, Cloud Logging, and BigQuery Agent Analytics.",
-        caption: "End-to-end Google Cloud architecture: Telegram → Cloud Run Gateway (Secret Manager + Artifact Registry) → Agent Runtime (Gemini 4 Hydrogen + Guardrail + 3 Sub-Agents) → Agent Registry, Cloud Trace, Cloud Logging & BigQuery."
-      },
-      {
-        type: "checklist",
-        id: "step0",
-        items: [
-          "A Google Cloud project with billing enabled (or redeemed DevFest workshop credit below)",
-          "Terminal access with Python 3.11+, uv, gcloud CLI, and Antigravity CLI (agy)",
-          "A Telegram account on your phone or desktop for Step 7 (@BotFather)"
-        ]
+        caption: "Telegram → Cloud Run Gateway (Secret Manager + Artifact Registry) → Agent Runtime (Gemini 4 Hydrogen + Guardrail + 3 Sub-Agents) → Agent Registry, Cloud Trace, Cloud Logging & BigQuery."
       },
       {
         type: "h2",
-        text: "Redeem Your DevFest Workshop Google Cloud Credits"
+        text: "Before You Start: Credits & Antigravity in Cloud Shell"
       },
       {
         type: "callout",
         variant: "tip",
-        title: "Claim Free Google Cloud Credits Before Starting",
-        html: `Attending DevFest George Town 2026 in person? Redeem your workshop Google Cloud credits at <a href="https://g.dev/ai/workshop" target="_blank" rel="noopener noreferrer"><strong>https://g.dev/ai/workshop</strong></a> before moving to Step 2 so you can run <strong>Antigravity (Pay As You Go)</strong>, <strong>Gemini 4 Hydrogen</strong>, <strong>Agent Runtime</strong>, and <strong>Cloud Run</strong> using your workshop credits.`
-      },
-      {
-        type: "h2",
-        text: "No Coding Agent Installed? Use Antigravity in Cloud Shell!"
+        title: "1. Claim Your DevFest Workshop Google Cloud Credits",
+        html: `Redeem your free workshop credits first at <a href="https://g.dev/ai/workshop" target="_blank" rel="noopener noreferrer"><strong>https://g.dev/ai/workshop</strong></a> before moving to Step 2.`
       },
       {
         type: "p",
-        html: `Good news - you can use <strong>Antigravity</strong> or any coding agent you already love! If you don't have Antigravity installed on your laptop yet, you can launch <strong>Antigravity directly inside Google Cloud Console via Cloud Shell Editor</strong> and select <strong>Pay As You Go</strong> to bill tokens against your DevFest workshop Cloud credits:`
-      },
-      {
-        type: "ol",
-        items: [
-          `Open <a href="https://shell.cloud.google.com/?show=ide" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor</strong></a> in your browser (or click the Cloud Shell icon in the top-right of Google Cloud Console, then click <strong>Open Editor</strong>).`,
-          `Click the <strong>Antigravity</strong> icon in the left sidebar.`,
-          `Under <strong>Select Billing Model</strong>, choose <strong>Pay As You Go</strong> (so usage draws from your Google Cloud workshop credits instead of requiring a personal subscription).`,
-          `Enter your <strong>Google Cloud Project ID</strong> under <em>Provide Google Cloud Project</em> and click <strong>Next</strong>.`
-        ]
+        html: `<strong>2. No local coding agent installed?</strong> Launch Antigravity directly in your browser via <a href="https://shell.cloud.google.com/?show=ide" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor</strong></a>, click the <strong>Antigravity</strong> icon on the left sidebar, select <strong>Pay As You Go</strong>, and enter your <strong>Google Cloud Project ID</strong> to use your workshop credits:`
       },
       {
         type: "diagram",
         src: "./assets/cloud-shell-antigravity.png",
         alt: "Google Cloud Shell Editor showing the Antigravity sidebar with Select Billing Model set to Pay As You Go and Provide Google Cloud Project below it",
-        caption: "Opening Antigravity inside Google Cloud Shell Editor and choosing Pay As You Go to use your DevFest workshop Google Cloud credits."
+        caption: "Launch Antigravity in Cloud Shell Editor and select Pay As You Go to bill against your workshop credits."
       }
     ]
   },

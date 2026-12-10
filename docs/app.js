@@ -16,6 +16,33 @@ const state = {
   checks: loadJson(STORAGE_CHECKS_KEY, {})
 };
 
+// Strictly in-memory session variables for customizing shell commands before copying.
+// NEVER written to localStorage, sessionStorage, cookies, or sent over the network.
+const VAR_DEFAULTS = {
+  PROJECT_ID: "your-gcp-project-id",
+  REGION: "asia-southeast1",
+  CLOUD_REPO: "your-cloud-repo-name"
+};
+
+const sessionVars = {
+  PROJECT_ID: "",
+  REGION: "",
+  CLOUD_REPO: ""
+};
+
+function resolveCode(template) {
+  return template.replace(/\{\{(PROJECT_ID|REGION|CLOUD_REPO)\}\}/g, (_, key) => {
+    const raw = (sessionVars[key] || "").trim();
+    return raw || VAR_DEFAULTS[key];
+  });
+}
+
+function syncAllLiveCodeBlocks() {
+  document.querySelectorAll("code[data-template]").forEach((codeEl) => {
+    codeEl.textContent = resolveCode(codeEl.dataset.template);
+  });
+}
+
 const els = {
   stepList: document.getElementById("step-list"),
   stepHeading: document.getElementById("step-heading"),
@@ -313,11 +340,12 @@ function renderCodeBlock(block, idx) {
   copyBtn.textContent = block.isPrompt ? "Copy Prompt" : "Copy";
 
   copyBtn.addEventListener("click", async () => {
+    const resolvedText = resolveCode(block.code);
     try {
-      await navigator.clipboard.writeText(block.code);
+      await navigator.clipboard.writeText(resolvedText);
     } catch {
       const ta = document.createElement("textarea");
-      ta.value = block.code;
+      ta.value = resolvedText;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.append(ta);
@@ -339,7 +367,8 @@ function renderCodeBlock(block, idx) {
 
   const pre = document.createElement("pre");
   const code = document.createElement("code");
-  code.textContent = block.code;
+  code.dataset.template = block.code;
+  code.textContent = resolveCode(block.code);
   pre.append(code);
 
   wrap.append(header, pre);
@@ -372,6 +401,74 @@ function renderBlock(block, idx) {
         list.append(li);
       }
       return list;
+    }
+    case "config": {
+      const panel = document.createElement("div");
+      panel.className = "config-panel";
+
+      const header = document.createElement("div");
+      header.className = "config-header";
+
+      const title = document.createElement("p");
+      title.className = "config-title";
+      title.textContent = block.title || "Customize commands before copying";
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "config-reset-btn";
+      resetBtn.textContent = "Clear inputs";
+
+      header.append(title, resetBtn);
+
+      const privacyId = `config-privacy-${idx}`;
+      const privacy = document.createElement("p");
+      privacy.id = privacyId;
+      privacy.className = "config-privacy";
+      privacy.textContent =
+        "🔒 Privacy note: Values stay in browser memory only while this page is open — no data is saved or sent anywhere.";
+
+      const grid = document.createElement("div");
+      grid.className = "config-grid";
+
+      const inputs = [];
+      for (const field of block.fields) {
+        const wrap = document.createElement("div");
+        wrap.className = "config-field";
+
+        const inputId = `var-${field.key}-${idx}`;
+        const label = document.createElement("label");
+        label.setAttribute("for", inputId);
+        label.textContent = field.label;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = inputId;
+        input.placeholder = field.placeholder || VAR_DEFAULTS[field.key] || "";
+        input.value = sessionVars[field.key] || "";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.setAttribute("aria-describedby", privacyId);
+
+        input.addEventListener("input", () => {
+          sessionVars[field.key] = input.value;
+          syncAllLiveCodeBlocks();
+        });
+
+        inputs.push({ input, key: field.key });
+        wrap.append(label, input);
+        grid.append(wrap);
+      }
+
+      resetBtn.addEventListener("click", () => {
+        for (const { input, key } of inputs) {
+          sessionVars[key] = "";
+          input.value = "";
+        }
+        syncAllLiveCodeBlocks();
+      });
+
+      panel.append(header, privacy, grid);
+      return panel;
     }
     case "code":
       return renderCodeBlock(block, idx);

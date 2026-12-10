@@ -80,11 +80,19 @@ export const CODELAB_STEPS = [
         text: "1. Authenticate Google Cloud & Enable Required APIs"
       },
       {
+        type: "config",
+        title: "Customize Your Project ID & Region Before Copying",
+        fields: [
+          { key: "PROJECT_ID", label: "GCP Project ID (PROJECT_ID)", placeholder: "your-gcp-project-id" },
+          { key: "REGION", label: "GCP Region (REGION)", placeholder: "asia-southeast1" }
+        ]
+      },
+      {
         type: "code",
         label: "Configure GCP project & enable APIs",
         lang: "bash",
-        code: `export PROJECT_ID="your-gcp-project-id"
-export REGION="asia-southeast1"
+        code: `export PROJECT_ID="{{PROJECT_ID}}"
+export REGION="{{REGION}}"
 
 gcloud auth login
 gcloud auth application-default login
@@ -533,13 +541,23 @@ gcloud projects add-iam-policy-binding "$PROJECT_ID" \\
         html: `Set your Artifact Registry repository name as an environment variable (<code>CLOUD_REPO</code>) — never hardcode infrastructure names or secrets in source code:`
       },
       {
+        type: "config",
+        title: "Customize Deployment Variables Before Copying",
+        fields: [
+          { key: "PROJECT_ID", label: "GCP Project ID (PROJECT_ID)", placeholder: "your-gcp-project-id" },
+          { key: "REGION", label: "GCP Region (REGION)", placeholder: "asia-southeast1" },
+          { key: "CLOUD_REPO", label: "Artifact Registry Repo (CLOUD_REPO)", placeholder: "your-cloud-repo-name" }
+        ]
+      },
+      {
         type: "code",
         label: "Build & deploy FastAPI Telegram Gateway",
         lang: "bash",
         code: `cd ../telegram-gateway
 
-export REGION="asia-southeast1"
-export CLOUD_REPO="your-cloud-repo-name"          # Your Artifact Registry repo name
+export PROJECT_ID="{{PROJECT_ID}}"
+export REGION="{{REGION}}"
+export CLOUD_REPO="{{CLOUD_REPO}}"          # Your Artifact Registry repo name
 export AGENT_RUNTIME_RESOURCE="$ENGINE_RESOURCE"  # From Step 6 (deployment_metadata.json)
 export AGENT_RUNTIME_LOCATION="$ENGINE_LOCATION"
 export IMAGE_URI="\${REGION}-docker.pkg.dev/\${PROJECT_ID}/\${CLOUD_REPO}/penang-telegram-gateway:latest"

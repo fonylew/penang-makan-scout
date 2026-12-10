@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" width="1140" height="600" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">Penang Makan Scout — Google Cloud Multi-Agent Architecture</title>
-  <desc id="arch-desc">Architecture diagram showing a Telegram Bot connecting via HTTPS webhook to a Cloud Run FastAPI Telegram Gateway backed by Secret Manager and Artifact Registry, invoking a Gemini 4 Hydrogen multi-agent system on Google Cloud Agent Runtime with a responsibility guardrail callback and three sub-agents (makan_scout, budget_vibe_guard, devfest_gt_buddy), connected to Agent Registry, Cloud Trace, Cloud Logging, and BigQuery Agent Analytics.</desc>
+  <desc id="arch-desc">Official Google Cloud architecture diagram showing a Telegram Bot connecting via HTTPS webhook to Cloud Run FastAPI Telegram Gateway backed by Secret Manager and Artifact Registry, invoking Vertex AI Agent Runtime running penang_concierge with Gemini 4 Hydrogen, a Responsibility Guardrail callback, and three sub-agents (makan_scout, budget_vibe_guard, devfest_gt_buddy), connected to Agent Registry, Cloud Trace, Cloud Logging, and BigQuery Agent Analytics.</desc>
 
   <defs>
     <style>
@@ -55,12 +55,7 @@
 
   <!-- Google Cloud Platform Boundary -->
   <rect x="232" y="74" width="884" height="502" rx="14" fill="#f8fafd" stroke="#8ab4f8" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <g transform="translate(248, 85)">
-    <path d="M16.5 6.8a5.8 5.8 0 0 0-10.9 1.6A4.5 4.5 0 0 0 6.5 17h11a3.8 3.8 0 0 0 .9-7.5 5.4 5.4 0 0 0-1.9-2.7z" fill="none" stroke="#4285f4" stroke-width="2"/>
-    <circle cx="8" cy="12" r="2" fill="#ea4335"/>
-    <circle cx="13" cy="10" r="2" fill="#fbbc04"/>
-    <circle cx="17" cy="13" r="2" fill="#34a853"/>
-  </g>
+  <g stroke="none" transform="translate(246, 84) scale(0.1875)"><path fill="#ea4535" d="M80.6 40.3h.4l-.2-.2 14-14v-.3c-11.8-10.4-28.1-14-43.2-9.5C36.5 20.8 24.9 32.8 20.7 48c.2-.1.5-.2.8-.2 5.2-3.4 11.4-5.4 17.9-5.4 2.2 0 4.3.2 6.4.6.1-.1.2-.1.3-.1 9-9.9 24.2-11.1 34.6-2.6h-.1z"/><path fill="#557ebf" d="M108.1 47.8c-2.3-8.5-7.1-16.2-13.8-22.1L80 39.9c6 4.9 9.5 12.3 9.3 20v2.5c16.9 0 16.9 25.2 0 25.2H63.9v20h-.1l.1.2h25.4c14.6.1 27.5-9.3 31.8-23.1 4.3-13.8-1-28.8-13-36.9z"/><path fill="#36a852" d="M39 107.9h26.3V87.7H39c-1.9 0-3.7-.4-5.4-1.1l-15.2 14.6v.2c6 4.3 13.2 6.6 20.7 6.6z"/><path fill="#f9bc15" d="M40.2 41.9c-14.9.1-28.1 9.3-32.9 22.8-4.8 13.6 0 28.5 11.8 37.3l15.6-14.9c-8.6-3.7-10.6-14.5-4-20.8 6.6-6.4 17.8-4.4 21.7 3.8L68 55.2C61.4 46.9 51.1 42 40.2 42.1z"/></g>
   <text x="278" y="101" class="font zone-label">GOOGLE CLOUD PLATFORM</text>
 
   <!-- ==================== 1. TELEGRAM CLIENT (LEFT) ==================== -->
@@ -82,13 +77,8 @@
   <g filter="url(#shadow)">
     <rect x="260" y="166" width="194" height="156" rx="12" fill="#ffffff" stroke="#4285f4" stroke-width="1.5"/>
   </g>
-  <!-- Google Cloud Run Icon -->
-  <g transform="translate(274, 180)">
-    <rect width="36" height="36" rx="8" fill="#e8f0fe"/>
-    <path d="M12 9l8.5 9-8.5 9h5l8.5-9-8.5-9H12z" fill="#4285f4"/>
-    <path d="M7.5 12l5.5 6-5.5 6h3.8l5.5-6-5.5-6H7.5z" fill="#669df6"/>
-    <path d="M20.5 9l8.5 9-8.5 9h3.8l8.5-9-8.5-9h-3.8z" fill="#1a73e8" opacity="0.85"/>
-  </g>
+  <rect x="274" y="180" width="36" height="36" rx="8" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(278, 184) scale(1.1667)"><g data-name="Product Icons"><g ><polygon fill="#aecbfa" fill-rule="evenodd" points="8.9 2.63 12.02 12 21.38 12 8.9 2.63"/><polygon fill-rule="evenodd" fill="#4285f4" points="21.38 12 12.02 12 8.9 21.38 21.38 12"/><polygon fill-rule="evenodd" fill="#4285f4" points="3.44 21.38 6.57 19.81 8.9 12 5.78 12 3.44 21.38"/><polygon fill="#aecbfa" fill-rule="evenodd" points="3.44 2.63 5.78 12 8.9 12 6.57 4.19 3.44 2.63"/></g></g></g>
   <text x="320" y="195" class="font card-title">Cloud Run</text>
   <text x="320" y="210" class="font card-sub">Telegram Gateway</text>
   <line x1="274" y1="228" x2="440" y2="228" stroke="#e8eaed" stroke-width="1"/>
@@ -101,11 +91,14 @@
   <g filter="url(#shadow)">
     <rect x="260" y="352" width="194" height="72" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.2"/>
   </g>
-  <g transform="translate(272, 370)">
-    <rect width="34" height="34" rx="8" fill="#fce8e6"/>
-    <circle cx="14" cy="17" r="4.8" fill="none" stroke="#ea4335" stroke-width="2.1"/>
-    <path d="M19 17h9.5M24.5 17v3.8M27.5 17v2.8" stroke="#ea4335" stroke-width="2.1" stroke-linecap="round"/>
-  </g>
+  <rect x="272" y="370" width="34" height="34" rx="8" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(276, 374) scale(1.0833)">
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g stroke="none" transform="translate(2.000000, 6.000000)" fill="#4285F4" fill-rule="nonzero">
+            <path d="M20,9.41469125e-14 L20,11.8867925 L16.0377358,11.8867925 C15.9335312,11.8867925 15.8490566,11.8023179 15.8490566,11.6981132 L15.8490566,10.5660377 C15.8490566,10.4618331 15.9335312,10.3773585 16.0377358,10.3773585 L18.4900566,10.377 L18.4900566,1.509 L16.0377358,1.50943396 C15.9335312,1.50943396 15.8490566,1.42495939 15.8490566,1.32075472 L15.8490566,0.188679245 C15.8490566,0.0844745755 15.9335312,9.41105434e-14 16.0377358,9.41469125e-14 L20,9.41469125e-14 Z M4.309101,9.41469125e-14 C4.41330567,9.3877869e-14 4.49778024,0.0844745755 4.49778024,0.188679245 L4.49778024,1.32075472 C4.49778024,1.42495939 4.41330567,1.50943396 4.309101,1.50943396 L1.509,1.509 L1.509,10.377 L4.29245283,10.3773585 C4.3966575,10.3773585 4.48113208,10.4618331 4.48113208,10.5660377 L4.48113208,11.6981132 C4.48113208,11.8023179 4.3966575,11.8867925 4.29245283,11.8867925 L2.14050999e-13,11.8867925 L2.14050999e-13,9.41469125e-14 L4.309101,9.41469125e-14 Z M15.4271098,3.86792453 L15.4271098,5.3240566 L15.4879305,5.34852941 L16.8381494,4.87130966 L17.1179245,5.69114872 L15.7555414,6.15613208 L15.719049,6.25402331 L16.6556874,7.51437292 L15.9501676,8.02830189 L15.0378575,6.76795228 L14.9527085,6.76795228 L14.0403984,8.02830189 L13.3348786,7.51437292 L14.2593529,6.25402331 L14.2350246,6.15613208 L12.8726415,5.69114872 L13.1524166,4.87130966 L14.4904714,5.34852941 L14.5634562,5.3240566 L14.5634562,3.86792453 L15.4271098,3.86792453 Z M5.19597773,3.86792453 L5.19597773,5.30963945 L5.2567984,5.33386996 L6.60701735,4.86137515 L6.88679245,5.673097 L5.52440936,6.13347656 L5.48791696,6.23039857 L6.42455533,7.47826947 L5.71903552,7.98711003 L4.80672541,6.73923913 L4.72157647,6.73923913 L3.80926637,7.98711003 L3.10374655,7.47826947 L4.02822079,6.23039857 L4.00389252,6.13347656 L2.64150943,5.673097 L2.92128453,4.86137515 L4.25933935,5.33386996 L4.33232416,5.30963945 L4.33232416,3.86792453 L5.19597773,3.86792453 Z M10.2903173,3.86792453 L10.2903173,5.30963945 L10.351138,5.33386996 L11.701357,4.86137515 L11.9811321,5.673097 L10.618749,6.13347656 L10.5822566,6.23039857 L11.518895,7.47826947 L10.8133751,7.98711003 L9.90106504,6.73923913 L9.81591609,6.73923913 L8.90360599,7.98711003 L8.19808618,7.47826947 L9.12256042,6.23039857 L9.09823215,6.13347656 L7.73584906,5.673097 L8.01562416,4.86137515 L9.35367897,5.33386996 L9.42666378,5.30963945 L9.42666378,3.86792453 L10.2903173,3.86792453 Z" ></path>
+        </g>
+    </g>
+</g>
   <text x="314" y="382" class="font sub-title">Secret Manager</text>
   <text x="314" y="397" class="mono sub-desc">telegram-bot-token</text>
   <text x="314" y="411" class="mono sub-desc">webhook-secret</text>
@@ -117,12 +110,36 @@
   <g filter="url(#shadow)">
     <rect x="260" y="438" width="194" height="58" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.2"/>
   </g>
-  <g transform="translate(272, 450)">
-    <rect width="34" height="34" rx="8" fill="#e8f0fe"/>
-    <polygon points="17,7 26,12 26,22 17,27 8,22 8,12" fill="none" stroke="#4285f4" stroke-width="2"/>
-    <polyline points="8,12 17,17 26,12" fill="none" stroke="#1a73e8" stroke-width="1.8"/>
-    <line x1="17" y1="17" x2="17" y2="27" stroke="#1a73e8" stroke-width="1.8"/>
-  </g>
+  <rect x="272" y="450" width="34" height="34" rx="8" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(276, 454) scale(1.0833)">
+<g >
+	<rect y="0" fill="none" width="24" height="24"/>
+	<polygon fill-rule="evenodd" fill="#5C85DE" points="6,2.4 0.8,5.4 0.8,19.1 6,22.1 6,19.5 3,17.8 3,6.7 6,5 	"/>
+	<polygon fill-rule="evenodd" fill="#3367D6" points="0.8,8 0.8,16.5 3,17.8 3,6.7 	"/>
+	<polygon fill-rule="evenodd" fill="#3367D6" points="0.8,8 3,7.5 3,6.7 	"/>
+	<polygon fill-rule="evenodd" fill="#5C85DE" points="18,2.4 18,5 21,6.7 21,17.8 18,19.5 18,22.1 23.2,19.1 23.2,5.4 	"/>
+	<polygon fill-rule="evenodd" fill="#3367D6" points="21,17.8 23.2,16.5 23.2,8 21,6.7 	"/>
+	<polygon fill-rule="evenodd" fill="#3367D6" points="21,7.5 23.2,8 21,6.7 	"/>
+	<polygon fill-rule="evenodd" fill="#3367D6" points="21,17.1 21,17.8 23.2,16.5 	"/>
+	<g stroke="none" transform="translate(6.860000, 6.500000)">
+		<g stroke="none" transform="translate(4.540000, 0.000000)">
+			<polygon fill-rule="evenodd" fill="#5C85DE" points="0.6,-1 -2.4,0.6 0.6,2.2 3.6,0.6 			"/>
+			<polygon fill-rule="evenodd" fill="#3367D6" points="1,5.9 3.9,4.3 3.9,1.2 1,2.8 			"/>
+			<polygon fill-rule="evenodd" fill="#3367D6" points="0.3,2.8 -2.7,1.2 -2.7,4.3 0.3,5.9 			"/>
+		</g>
+		<g stroke="none" transform="translate(0.000000, 7.976190)">
+			<polygon fill-rule="evenodd" fill="#5C85DE" points="1.7,-3.1 -1.2,-1.5 1.7,0.1 4.5,-1.5 			"/>
+			<polygon fill-rule="evenodd" fill="#3367D6" points="1.9,3.8 4.8,2.2 4.8,-1 1.9,0.6 			"/>
+			<polygon fill-rule="evenodd" fill="#3367D6" points="1.4,0.6 -1.5,-1 -1.5,2.2 1.4,3.8 			"/>
+		</g>
+		<g stroke="none" transform="translate(9.360000, 7.976190)">
+			<polygon fill-rule="evenodd" fill="#5C85DE" points="-0.7,-3.1 -3.6,-1.5 -0.7,0.1 2.2,-1.5 			"/>
+			<polygon fill-rule="evenodd" fill="#3367D6" points="-0.4,3.8 2.5,2.2 2.5,-1 -0.4,0.6 			"/>
+			<polygon fill-rule="evenodd" fill="#3367D6" points="-1,0.6 -3.9,-1 -3.9,2.2 -1,3.8 			"/>
+		</g>
+	</g>
+</g>
+</g>
   <text x="314" y="464" class="font sub-title">Artifact Registry</text>
   <text x="314" y="479" class="mono sub-desc">$CLOUD_REPO (env var)</text>
 
@@ -138,15 +155,8 @@
 
   <!-- Header Bar -->
   <path d="M558 114 h520 a14 14 0 0 1 14 14 v44 h-548 v-44 a14 14 0 0 1 14 -14 z" fill="#e8f0fe"/>
-  <g transform="translate(560, 125)">
-    <rect width="34" height="34" rx="8" fill="#1a73e8"/>
-    <circle cx="17" cy="10.5" r="2.6" fill="#ffffff"/>
-    <circle cx="10.5" cy="22" r="2.6" fill="#ffffff"/>
-    <circle cx="23.5" cy="22" r="2.6" fill="#ffffff"/>
-    <line x1="17" y1="10.5" x2="10.5" y2="22" stroke="#ffffff" stroke-width="1.6"/>
-    <line x1="17" y1="10.5" x2="23.5" y2="22" stroke="#ffffff" stroke-width="1.6"/>
-    <line x1="10.5" y1="22" x2="23.5" y2="22" stroke="#ffffff" stroke-width="1.6"/>
-  </g>
+  <rect x="560" y="125" width="34" height="34" rx="8" fill="#ffffff"/>
+  <g stroke="none" transform="translate(563, 128) scale(1.1667)"><path d="M20,13.89A.77.77,0,0,0,19,13.73l-7,5.14v.22a.72.72,0,1,1,0,1.43v0a.74.74,0,0,0,.45-.15l7.41-5.47A.76.76,0,0,0,20,13.89Z" style="fill:#669df6"/><path d="M12,20.52a.72.72,0,0,1,0-1.43h0v-.22L5,13.73a.76.76,0,0,0-1,.16.74.74,0,0,0,.16,1l7.41,5.47a.73.73,0,0,0,.44.15v0Z" style="fill:#aecbfa"/><path d="M12,18.34a1.47,1.47,0,1,0,1.47,1.47A1.47,1.47,0,0,0,12,18.34Zm0,2.18a.72.72,0,1,1,.72-.71A.71.71,0,0,1,12,20.52Z" style="fill:#4285f4"/><path d="M6,6.11a.76.76,0,0,1-.75-.75V3.48a.76.76,0,1,1,1.51,0V5.36A.76.76,0,0,1,6,6.11Z" style="fill:#aecbfa"/><circle cx="5.98" cy="12" r="0.76" style="fill:#aecbfa"/><circle cx="5.98" cy="9.79" r="0.76" style="fill:#aecbfa"/><circle cx="5.98" cy="7.57" r="0.76" style="fill:#aecbfa"/><path d="M18,8.31a.76.76,0,0,1-.75-.76V5.67a.75.75,0,1,1,1.5,0V7.55A.75.75,0,0,1,18,8.31Z" style="fill:#4285f4"/><circle cx="18.02" cy="12.01" r="0.76" style="fill:#4285f4"/><circle cx="18.02" cy="9.76" r="0.76" style="fill:#4285f4"/><circle cx="18.02" cy="3.48" r="0.76" style="fill:#4285f4"/><path d="M12,15a.76.76,0,0,1-.75-.75V12.34a.76.76,0,0,1,1.51,0v1.89A.76.76,0,0,1,12,15Z" style="fill:#669df6"/><circle cx="12" cy="16.45" r="0.76" style="fill:#669df6"/><circle cx="12" cy="10.14" r="0.76" style="fill:#669df6"/><circle cx="12" cy="7.92" r="0.76" style="fill:#669df6"/><path d="M15,10.54a.76.76,0,0,1-.75-.75V7.91a.76.76,0,1,1,1.51,0V9.79A.76.76,0,0,1,15,10.54Z" style="fill:#4285f4"/><circle cx="15.01" cy="5.69" r="0.76" style="fill:#4285f4"/><circle cx="15.01" cy="14.19" r="0.76" style="fill:#4285f4"/><circle cx="15.01" cy="11.97" r="0.76" style="fill:#4285f4"/><circle cx="8.99" cy="14.19" r="0.76" style="fill:#aecbfa"/><circle cx="8.99" cy="7.92" r="0.76" style="fill:#aecbfa"/><circle cx="8.99" cy="5.69" r="0.76" style="fill:#aecbfa"/><path d="M9,12.73A.76.76,0,0,1,8.24,12V10.1a.75.75,0,1,1,1.5,0V12A.75.75,0,0,1,9,12.73Z" style="fill:#aecbfa"/></g>
   <text x="604" y="139" class="font card-title">Agent Runtime (Gemini Enterprise)</text>
   <text x="604" y="156" class="mono sub-desc">Root: penang_concierge · ADK 2.0 Python</text>
 
@@ -157,7 +167,7 @@
 
   <!-- Guardrail Strip -->
   <rect x="562" y="184" width="512" height="48" rx="10" fill="#fce8e6" stroke="#f28b82" stroke-width="1.2"/>
-  <g transform="translate(574, 194)">
+  <g stroke="none" transform="translate(574, 194)">
     <path d="M12 2L4 5.5v6c0 5.2 3.4 9.8 8 11.5 4.6-1.7 8-6.3 8-11.5v-6L12 2z" fill="#ea4335"/>
     <path d="M9.5 12.2l1.8 1.8 3.6-4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
@@ -211,43 +221,36 @@
   </g>
 
   <!-- Item 1: Agent Registry -->
-  <g transform="translate(556, 510)">
-    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
-    <path d="M16 7l8 3.2v5.4c0 4.5-3.1 8.4-8 9.9-4.9-1.5-8-5.4-8-9.9v-5.4L16 7z" fill="none" stroke="#1a73e8" stroke-width="2"/>
-    <circle cx="16" cy="16" r="2.5" fill="#4285f4"/>
-  </g>
+  <rect x="556" y="510" width="32" height="32" rx="7" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(559, 513) scale(1.0833)">
+<g >
+	<g stroke="none" transform="translate(4.000000, 1.000000)">
+		<path fill="#85A4E6" d="M8,0l-9,4v6c0,5.6,3.8,10.7,9,12c5.2-1.3,9-6.4,9-12V4L8,0z M8,11h7c-0.5,4.1-3.3,7.8-7,8.9V11l-7,0V5.3
+			l7-3.1V11z"/>
+		<path fill="#5C85DE" d="M8,0v22c5.2-1.3,9-6.4,9-12V4L8,0z M15,11c-0.5,4.1-3.3,7.8-7,8.9V11L15,11z"/>
+		<path fill-rule="evenodd" fill="#3367D6" d="M17,11h-2c0,0,0,0.3-0.1,0.6L17,11z"/>
+		<polygon fill-rule="evenodd" fill="#3367D6" points="-1,11 1,11 1,10.4 		"/>
+	</g>
+</g>
+</g>
   <text x="594" y="523" class="font sub-title">Agent Registry</text>
   <text x="594" y="538" class="font sub-desc">Govern &amp; ID</text>
 
   <!-- Item 2: Cloud Trace -->
-  <g transform="translate(698, 510)">
-    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
-    <rect x="6" y="8" width="12" height="3.5" rx="1.5" fill="#4285f4"/>
-    <rect x="11" y="14.5" width="14" height="3.5" rx="1.5" fill="#669df6"/>
-    <rect x="15" y="21" width="11" height="3.5" rx="1.5" fill="#1a73e8"/>
-  </g>
+  <rect x="698" y="510" width="32" height="32" rx="7" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(701, 513) scale(1.0833)"><g data-name="Product Icons"><g data-name="colored-32/traces"><rect fill="none" width="24" height="24"/><g ><polygon fill="#4285f4" points="12 14 22 14 22 10 12 10 12 14"/></g><g data-name="Shape"><polygon data-name="Fill-1" fill="#4285f4" points="12 22 22 22 22 18 12 18 12 22"/></g><g data-name="Shape"><polygon data-name="Fill-1" fill="#669df6" points="8 22 12 22 12 18 8 18 8 22"/></g></g><rect fill="#669df6" x="2" y="2" width="6" height="4"/><rect fill="#669df6" x="2" y="10" width="10" height="4"/></g></g>
   <text x="736" y="523" class="font sub-title">Cloud Trace</text>
   <text x="736" y="538" class="font sub-desc">Agent spans</text>
 
   <!-- Item 3: Cloud Logging -->
-  <g transform="translate(830, 510)">
-    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
-    <line x1="8" y1="11" x2="24" y2="11" stroke="#4285f4" stroke-width="2.2" stroke-linecap="round"/>
-    <line x1="8" y1="16.5" x2="21" y2="16.5" stroke="#669df6" stroke-width="2.2" stroke-linecap="round"/>
-    <line x1="8" y1="22" x2="18" y2="22" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round"/>
-  </g>
+  <rect x="830" y="510" width="32" height="32" rx="7" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(833, 513) scale(1.0833)"><g data-name="Product Icons"><rect fill="#4285f4" x="6" y="11" width="4" height="2"/><rect fill="#4285f4" x="4" y="18" width="6" height="2"/><g data-name="colored-32/logs"><rect fill="none" width="24" height="24"/><g ><polygon fill="#4285f4" points="4 18 6 18 6 6 4 6 4 18"/><polygon fill="#669df6" points="9 7 22 7 22 3 9 3 9 7"/><polygon data-name="Fill-4" fill="#669df6" points="9 14 22 14 22 10 9 10 9 14"/><polygon data-name="Fill-4" fill="#669df6" points="9 21 22 21 22 17 9 17 9 21"/><polygon fill="#aecbfa" points="2 8 8 8 8 2 2 2 2 8"/></g></g></g></g>
   <text x="868" y="523" class="font sub-title">Cloud Logging</text>
   <text x="868" y="538" class="font sub-desc">Prompt logs</text>
 
   <!-- Item 4: BigQuery -->
-  <g transform="translate(972, 510)">
-    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
-    <circle cx="14.5" cy="14.5" r="7.5" fill="none" stroke="#4285f4" stroke-width="2.2"/>
-    <rect x="10.5" y="14" width="2.2" height="4.5" fill="#34a853"/>
-    <rect x="13.5" y="11" width="2.2" height="7.5" fill="#34a853"/>
-    <rect x="16.5" y="13" width="2.2" height="5.5" fill="#34a853"/>
-    <line x1="20" y1="20" x2="25" y2="25" stroke="#1a73e8" stroke-width="2.4" stroke-linecap="round"/>
-  </g>
+  <rect x="972" y="510" width="32" height="32" rx="7" fill="#f1f6fe"/>
+  <g stroke="none" transform="translate(975, 513) scale(1.0833)"><g data-name="Product Icons"><g ><path fill="#aecbfa" fill-rule="evenodd" d="M6.73,10.83v2.63A4.91,4.91,0,0,0,8.44,15.2V10.83Z"/><path fill-rule="evenodd" fill="#669df6" d="M9.89,8.41v7.53A7.62,7.62,0,0,0,11,16,8,8,0,0,0,12,16V8.41Z"/><path fill="#aecbfa" fill-rule="evenodd" d="M13.64,11.86v3.29a5,5,0,0,0,1.7-1.82V11.86Z"/><path fill-rule="evenodd" fill="#4285f4" d="M17.74,16.32l-1.42,1.42a.42.42,0,0,0,0,.6l3.54,3.54a.42.42,0,0,0,.59,0l1.43-1.43a.42.42,0,0,0,0-.59l-3.54-3.54a.42.42,0,0,0-.6,0"/><path fill-rule="evenodd" fill="#669df6" d="M11,2a9,9,0,1,0,9,9,9,9,0,0,0-9-9m0,15.69A6.68,6.68,0,1,1,17.69,11,6.68,6.68,0,0,1,11,17.69"/></g></g></g>
   <text x="1010" y="523" class="font sub-title">BigQuery</text>
   <text x="1010" y="538" class="font sub-desc">Analytics</text>
 

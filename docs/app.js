@@ -425,7 +425,7 @@ function renderBlock(block, idx) {
       privacy.id = privacyId;
       privacy.className = "config-privacy";
       privacy.textContent =
-        "🔒 Privacy note: Values stay in browser memory only while this page is open — no data is saved or sent anywhere.";
+        "🔒 Privacy note: Values stay in browser memory only while this page is open - no data is saved or sent anywhere.";
 
       const grid = document.createElement("div");
       grid.className = "config-grid";

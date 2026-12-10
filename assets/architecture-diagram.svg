@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" width="1140" height="600" role="img" aria-labelledby="arch-title arch-desc">
-  <title id="arch-title">Penang Makan Scout — Google Cloud Multi-Agent Architecture</title>
+  <title id="arch-title">Penang Makan Scout - Google Cloud Multi-Agent Architecture</title>
   <desc id="arch-desc">Official Google Cloud architecture diagram showing a Telegram Bot connecting via HTTPS webhook to Cloud Run FastAPI Telegram Gateway backed by Secret Manager and Artifact Registry, invoking Vertex AI Agent Runtime running penang_concierge with Gemini 4 Hydrogen, a Responsibility Guardrail callback, and three sub-agents (makan_scout, budget_vibe_guard, devfest_gt_buddy), connected to Agent Registry, Cloud Trace, Cloud Logging, and BigQuery Agent Analytics.</desc>
 
   <defs>
@@ -50,7 +50,7 @@
   </g>
 
   <!-- Header -->
-  <text x="28" y="38" class="font title">Penang Makan Scout — End-to-End Architecture on Google Cloud</text>
+  <text x="28" y="38" class="font title">Penang Makan Scout - End-to-End Architecture on Google Cloud</text>
   <text x="28" y="56" class="font subtitle">DevFest George Town 2026  ·  ADK 2.0 + Gemini 4 Hydrogen + Agents CLI + Cloud Run Telegram Gateway</text>
 
   <!-- Google Cloud Platform Boundary -->

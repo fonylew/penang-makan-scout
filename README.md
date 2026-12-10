@@ -1,27 +1,41 @@
 <p align="center">
-  <img src="assets/penang-makan-scout.jpg" alt="Penang Makan Scout — DevFest George Town 2026 AI Agent Mascot" width="320" />
+  <img src="assets/penang-makan-scout.jpg" alt="Penang Makan Scout - DevFest George Town 2026 AI Agent Mascot" width="320" />
 </p>
 
-# Penang Makan Scout — DevFest George Town 2026 Workshop
+# Penang Makan Scout - DevFest George Town 2026 Workshop
 
 Companion repository, interactive **Google Codelabs–style workshop guide**, reference multi-agent ADK 2.0 code powered by **Gemini 4 Hydrogen (`gemini-4-hydrogen`)**, and **Cloud Run Telegram Bot Gateway** for the **DevFest George Town 2026** hands-on workshop.
 
-- **Event:** [DevFest George Town 2026](https://gdg.community.dev/events/details/google-gdg-george-town-presents-devfest-george-town-2026/) — Saturday, December 12, 2026 at Block M, TAR UMT Penang Branch, Tanjung Bungah, Penang
-- **Speaker:** “Fon” Kamolphan Liwprasert — Google Developer Expert (Cloud), GDG Cloud Bangkok Organizer, Data Team Lead at AIMET.tech
+- **Event:** [DevFest George Town 2026](https://gdg.community.dev/events/details/google-gdg-george-town-presents-devfest-george-town-2026/) - Saturday, December 12, 2026 at Block M, TAR UMT Penang Branch, Tanjung Bungah, Penang
+- **Speaker:** “Fon” Kamolphan Liwprasert - Google Developer Expert (Cloud), GDG Cloud Bangkok Organizer, Data Team Lead at AIMET.tech
 - **Interactive Codelab (GitHub Pages):** [https://fonylew.github.io/penang-makan-scout/](https://fonylew.github.io/penang-makan-scout/) *(served from [`docs/`](docs/))*
 - **Repository:** [https://github.com/fonylew/penang-makan-scout](https://github.com/fonylew/penang-makan-scout)
 
 ---
 
+## Why Build a Custom Agent Instead of Using Gemini Chat?
+
+**Gemini in a browser is a personal assistant for ad-hoc chat. A custom agent built with ADK and Agents CLI is production software.**
+
+| Production Need | Plain Gemini Chat | Custom Agent (ADK + Agents CLI) |
+| :--- | :--- | :--- |
+| **Private Data & Actions** | Public web or manual copy-paste only. | Connects securely to private DBs, ERPs, CRMs, and internal MCP servers with scoped **Agent Identity & IAM**, and executes real actions. |
+| **Deterministic Guardrails** | Prompt instructions can drift or be bypassed. | Deterministic `before_model_callback` / `before_tool_callback` code runs *before* Gemini or tools execute (hard policy blocks, approval gates). |
+| **Repeatable Quality (CI/CD)** | Manual vibe checks with no regression suite. | Automated `agents-cli eval run` gates every release with LLM-as-judge rubrics and pass/fail thresholds. |
+| **Custom Channels & Triggers** | Lives only in a browser tab. | Ships directly inside **Telegram, WhatsApp, Slack, mobile apps**, or runs unattended on **Cloud Pub/Sub / Eventarc** triggers. |
+| **Governance & Analytics** | Shadow AI with no visibility or audit trail. | Centralized **Agent Registry**, **Cloud Trace** span waterfalls, **Cloud Logging**, and **BigQuery Agent Analytics**. |
+
+---
+
 ## What You Will Build
 
-A production-ready, guarded **Multi-Agent Penang Makan Scout & DevFest George Town 2026 Concierge (`penang-makan-scout`)** — built with **Gemini 4 Hydrogen (`gemini-4-hydrogen`) + ADK 2.0 + [Agents CLI](https://google.github.io/agents-cli/) + Antigravity CLI (`agy`)**, evaluated with LLM-as-judge rubrics, deployed to **Google Cloud Agent Runtime**, and connected to **Telegram** via a **Cloud Run Webhook Gateway**.
+A production-ready, guarded **Multi-Agent Penang Makan Scout & DevFest George Town 2026 Concierge (`penang-makan-scout`)** - built with **Gemini 4 Hydrogen (`gemini-4-hydrogen`) + ADK 2.0 + [Agents CLI](https://google.github.io/agents-cli/) + Antigravity CLI (`agy`)**, evaluated with LLM-as-judge rubrics, deployed to **Google Cloud Agent Runtime**, and connected to **Telegram** via a **Cloud Run Webhook Gateway**.
 
-![Penang Makan Scout — End-to-End Google Cloud Architecture](assets/architecture-diagram.svg)
+![Penang Makan Scout - End-to-End Google Cloud Architecture](assets/architecture-diagram.svg)
 
 ### Agents CLI & The 7 Installed Agent Skills (Works with Any AI Agent)
 
-Install **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https://github.com/google/agents-cli)) with `uvx google-agents-cli setup`. Its 7 modular **Agent Skills** work with **any AI coding agent** — **Antigravity CLI (`agy`), Gemini CLI, Claude Code, Codex, Cursor, Windsurf**, and more:
+Install **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https://github.com/google/agents-cli)) with `uvx google-agents-cli setup`. Its 7 modular **Agent Skills** work with **any AI coding agent** - **Antigravity CLI (`agy`), Gemini CLI, Claude Code, Codex, Cursor, Windsurf**, and more:
 
 | # | Skill | What It Covers |
 | :---: | :--- | :--- |
@@ -53,7 +67,7 @@ Install **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https:/
 | **Telegram Bot Token (`@BotFather`)** | `telegram-gateway/.env` *(copied from `.env.example`)* | **GCP Secret Manager** (`telegram-bot-token`) mounted via `--set-secrets` |
 | **Telegram Webhook Secret** | `telegram-gateway/.env` *(random hex string)* | **GCP Secret Manager** (`telegram-webhook-secret`) verified on `X-Telegram-Bot-Api-Secret-Token` |
 | **Vertex AI / Gemini 4 Hydrogen Config** | `penang-makan-scout/.env` (`GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION=global`, `AGENT_MODEL=gemini-4-hydrogen`) | Propagated automatically by `agents-cli deploy` (uses Cloud Run / Agent Runtime IAM) |
-| **Artifact Registry / Cloud Repo** | Shell env var `export CLOUD_REPO="<your-repo-name>"` | Passed dynamically at build/deploy time — never hardcoded in source |
+| **Artifact Registry / Cloud Repo** | Shell env var `export CLOUD_REPO="<your-repo-name>"` | Passed dynamically at build/deploy time - never hardcoded in source |
 
 ---
 
@@ -99,9 +113,9 @@ penang-makan-scout/
 
 Use **Google Antigravity** or **any AI coding agent of your choice** (Gemini CLI, Claude Code, Codex, Cursor, Windsurf):
 
-- **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https://github.com/google/agents-cli)) — One-command CLI and 7 open-standard Agent Skills for scaffolding, evaluating, deploying, and observing Google Cloud agents.
-- **[ADK — Agent Development Kit](https://adk.dev/)** — Google's open-source framework (Python & Go) for building multi-agent architectures, tools, deterministic guardrails, and A2A endpoints.
-- **[Google Antigravity](https://antigravity.google/)** — Google's agentic IDE, CLI (`agy`), and SDK.
+- **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https://github.com/google/agents-cli)) - One-command CLI and 7 open-standard Agent Skills for scaffolding, evaluating, deploying, and observing Google Cloud agents.
+- **[ADK - Agent Development Kit](https://adk.dev/)** - Google's open-source framework (Python & Go) for building multi-agent architectures, tools, deterministic guardrails, and A2A endpoints.
+- **[Google Antigravity](https://antigravity.google/)** - Google's agentic IDE, CLI (`agy`), and SDK.
 
 ### No Local Coding Agent? Use Antigravity in Google Cloud Shell!
 

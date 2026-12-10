@@ -67,7 +67,7 @@
     "avg_price_myr": 12,
     "rating": 4.6,
     "dietary": ["non-halal"],
-    "vibe": "Legendary wok hei hawker spot (contains pork lard — strictly non-Halal)",
+    "vibe": "Legendary wok hei hawker spot (contains pork lard - strictly non-Halal)",
     "wifi": false,
     "distance_from_tarumt_min": 18
   },
@@ -103,7 +103,7 @@
     "avg_price_myr": 28,
     "rating": 4.5,
     "dietary": ["pork-free", "vegetarian-friendly"],
-    "vibe": "Relaxed coastal cafe just 5 minutes from TAR UMT Penang Branch — great for post-workshop hacking",
+    "vibe": "Relaxed coastal cafe just 5 minutes from TAR UMT Penang Branch - great for post-workshop hacking",
     "wifi": true,
     "distance_from_tarumt_min": 5
   },
@@ -151,7 +151,7 @@
     "avg_price_myr": 45,
     "rating": 3.2,
     "dietary": ["pork-free"],
-    "vibe": "Overpriced and low-rated — included so budget_vibe_guard can demonstrate filtering!",
+    "vibe": "Overpriced and low-rated - included so budget_vibe_guard can demonstrate filtering!",
     "wifi": false,
     "distance_from_tarumt_min": 21
   }

@@ -41,7 +41,7 @@
   --danger-bg-light: #fce8e6;
   --danger-bg-dark: #3d1c1c;
 
-  /* Fallback assignments for browsers without light-dark() */
+  /* Fallback assignments for browsers without light-dark() (default: light theme) */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
   --surface-alt: var(--surface-alt-light);
@@ -57,24 +57,6 @@
   --warn-bg: var(--warn-bg-light);
   --danger: var(--danger-light);
   --danger-bg: var(--danger-bg-light);
-
-  @media (prefers-color-scheme: dark) {
-    --bg: var(--bg-dark);
-    --surface: var(--surface-dark);
-    --surface-alt: var(--surface-alt-dark);
-    --border: var(--border-dark);
-    --text: var(--text-dark);
-    --text-muted: var(--text-muted-dark);
-    --brand: var(--brand-dark);
-    --brand-bg: var(--brand-bg-dark);
-    --brand-text: var(--brand-text-dark);
-    --success: var(--success-dark);
-    --success-bg: var(--success-bg-dark);
-    --warn: var(--warn-dark);
-    --warn-bg: var(--warn-bg-dark);
-    --danger: var(--danger-dark);
-    --danger-bg: var(--danger-bg-dark);
-  }
 
   /* Modern light-dark() tokens */
   @supports (color: light-dark(white, black)) {
@@ -95,11 +77,26 @@
     --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
   }
 
-  /* Sync CSS color-scheme with <meta name="color-scheme"> override */
-  color-scheme: light dark;
+  /* Default to light theme; switch cleanly when user toggles <meta name="color-scheme"> */
+  color-scheme: light;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --border: var(--border-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --brand: var(--brand-dark);
+    --brand-bg: var(--brand-bg-dark);
+    --brand-text: var(--brand-text-dark);
+    --success: var(--success-dark);
+    --success-bg: var(--success-bg-dark);
+    --warn: var(--warn-dark);
+    --warn-bg: var(--warn-bg-dark);
+    --danger: var(--danger-dark);
+    --danger-bg: var(--danger-bg-dark);
   }
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
@@ -117,23 +114,13 @@
   color: var(--text);
 }
 
-/* Explicit meta-based theme branching for non-color icon toggle */
+/* Explicit meta-based theme branching for toggle icons (default: light -> show dark switch) */
 .theme-option-light {
   display: none;
 }
 .theme-option-dark {
   display: inline-flex;
   align-items: center;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-light {
-    display: inline-flex;
-    align-items: center;
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-dark {
-    display: none;
-  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-light {
@@ -859,6 +846,35 @@ body {
 
 .hero-mascot-copy p:last-child {
   margin-bottom: 0;
+}
+
+/* Architecture Diagram Figure (keeps crisp light canvas even in dark mode) */
+.arch-figure {
+  color-scheme: only light;
+  background: #ffffff;
+  color: #3c4043;
+  accent-color: #1a73e8;
+  margin: 18px 0 22px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.arch-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.arch-figure figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e8eaed;
+  font-size: 0.82rem;
+  color: #5f6368;
+  text-align: center;
 }
 
 /* Architecture Cards Grid */

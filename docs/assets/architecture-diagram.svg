@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" width="1140" height="600" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Penang Makan Scout — Google Cloud Multi-Agent Architecture</title>
+  <desc id="arch-desc">Architecture diagram showing a Telegram Bot connecting via HTTPS webhook to a Cloud Run FastAPI Telegram Gateway backed by Secret Manager and Artifact Registry, invoking a Gemini 4 Hydrogen multi-agent system on Google Cloud Agent Runtime with a responsibility guardrail callback and three sub-agents (makan_scout, budget_vibe_guard, devfest_gt_buddy), connected to Agent Registry, Cloud Trace, Cloud Logging, and BigQuery Agent Analytics.</desc>
+
+  <defs>
+    <style>
+      text { stroke: none; }
+      .font { font-family: Inter, Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .title { font-size: 19px; font-weight: 700; fill: #202124; }
+      .subtitle { font-size: 12px; font-weight: 500; fill: #5f6368; }
+      .zone-label { font-size: 12px; font-weight: 700; fill: #1a73e8; letter-spacing: 0.04em; }
+      .card-title { font-size: 13px; font-weight: 700; fill: #202124; }
+      .card-sub { font-size: 11px; font-weight: 500; fill: #5f6368; }
+      .sub-title { font-size: 12px; font-weight: 700; fill: #202124; }
+      .sub-desc { font-size: 10px; fill: #5f6368; }
+      .edge-label { font-size: 10px; font-weight: 700; fill: #1a73e8; }
+      .badge-text { font-size: 10px; font-weight: 700; fill: #1a73e8; }
+      .guard-text { font-size: 11.5px; font-weight: 700; fill: #b31412; }
+      .guard-sub { font-size: 10px; fill: #8c1d18; }
+    </style>
+
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#5f6368"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#137333"/>
+    </marker>
+  </defs>
+
+  <!-- Outer White Canvas -->
+  <rect x="0" y="0" width="1140" height="600" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+
+  <!-- Google 4-Color Accent Top Bar -->
+  <clipPath id="top-bar-clip">
+    <rect x="0" y="0" width="1140" height="16" rx="16"/>
+  </clipPath>
+  <g clip-path="url(#top-bar-clip)">
+    <rect x="0" y="0" width="285" height="6" fill="#4285f4"/>
+    <rect x="285" y="0" width="285" height="6" fill="#ea4335"/>
+    <rect x="570" y="0" width="285" height="6" fill="#fbbc04"/>
+    <rect x="855" y="0" width="285" height="6" fill="#34a853"/>
+  </g>
+
+  <!-- Header -->
+  <text x="28" y="38" class="font title">Penang Makan Scout — End-to-End Architecture on Google Cloud</text>
+  <text x="28" y="56" class="font subtitle">DevFest George Town 2026  ·  ADK 2.0 + Gemini 4 Hydrogen + Agents CLI + Cloud Run Telegram Gateway</text>
+
+  <!-- Google Cloud Platform Boundary -->
+  <rect x="232" y="74" width="884" height="502" rx="14" fill="#f8fafd" stroke="#8ab4f8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g transform="translate(248, 85)">
+    <path d="M16.5 6.8a5.8 5.8 0 0 0-10.9 1.6A4.5 4.5 0 0 0 6.5 17h11a3.8 3.8 0 0 0 .9-7.5 5.4 5.4 0 0 0-1.9-2.7z" fill="none" stroke="#4285f4" stroke-width="2"/>
+    <circle cx="8" cy="12" r="2" fill="#ea4335"/>
+    <circle cx="13" cy="10" r="2" fill="#fbbc04"/>
+    <circle cx="17" cy="13" r="2" fill="#34a853"/>
+  </g>
+  <text x="278" y="101" class="font zone-label">GOOGLE CLOUD PLATFORM</text>
+
+  <!-- ==================== 1. TELEGRAM CLIENT (LEFT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="182" width="152" height="126" rx="12" fill="#ffffff" stroke="#dadce0" stroke-width="1.2"/>
+  </g>
+  <circle cx="100" cy="220" r="21" fill="#26a5e4"/>
+  <path d="M90 220.5l19-7.8-3.2 16.8c-.3 1.1-.9 1.4-1.9.9l-5.2-3.9-2.6 2.5c-.3.3-.6.5-1.1.5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.7-.2l-12.1 7.6-5.2-1.6c-1.1-.4-1.1-1.1.2-1.5z" fill="#ffffff" transform="translate(2, 0)"/>
+  <text x="100" y="261" text-anchor="middle" class="font card-title">Telegram User</text>
+  <text x="100" y="277" text-anchor="middle" class="font card-sub">@BotFather Bot</text>
+  <text x="100" y="293" text-anchor="middle" class="mono sub-desc">/start · /reset</text>
+
+  <!-- Arrow: Telegram -> Cloud Run -->
+  <line x1="176" y1="245" x2="254" y2="245" stroke="#1a73e8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="215" y="226" text-anchor="middle" class="font edge-label">HTTPS</text>
+  <text x="215" y="239" text-anchor="middle" class="mono sub-desc">/webhook</text>
+
+  <!-- ==================== 2. CLOUD RUN + SECRETS + ARTIFACT REGISTRY ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="166" width="194" height="156" rx="12" fill="#ffffff" stroke="#4285f4" stroke-width="1.5"/>
+  </g>
+  <!-- Google Cloud Run Icon -->
+  <g transform="translate(274, 180)">
+    <rect width="36" height="36" rx="8" fill="#e8f0fe"/>
+    <path d="M12 9l8.5 9-8.5 9h5l8.5-9-8.5-9H12z" fill="#4285f4"/>
+    <path d="M7.5 12l5.5 6-5.5 6h3.8l5.5-6-5.5-6H7.5z" fill="#669df6"/>
+    <path d="M20.5 9l8.5 9-8.5 9h3.8l8.5-9-8.5-9h-3.8z" fill="#1a73e8" opacity="0.85"/>
+  </g>
+  <text x="320" y="195" class="font card-title">Cloud Run</text>
+  <text x="320" y="210" class="font card-sub">Telegram Gateway</text>
+  <line x1="274" y1="228" x2="440" y2="228" stroke="#e8eaed" stroke-width="1"/>
+  <text x="274" y="246" class="font sub-desc">• FastAPI async webhook</text>
+  <text x="274" y="263" class="font sub-desc">• Verifies secret_token</text>
+  <text x="274" y="280" class="font sub-desc">• Typing status indicator</text>
+  <text x="274" y="297" class="font sub-desc">• Per-chat session IDs</text>
+
+  <!-- Secret Manager Card -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="352" width="194" height="72" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(272, 370)">
+    <rect width="34" height="34" rx="8" fill="#fce8e6"/>
+    <circle cx="14" cy="17" r="4.8" fill="none" stroke="#ea4335" stroke-width="2.1"/>
+    <path d="M19 17h9.5M24.5 17v3.8M27.5 17v2.8" stroke="#ea4335" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+  <text x="314" y="382" class="font sub-title">Secret Manager</text>
+  <text x="314" y="397" class="mono sub-desc">telegram-bot-token</text>
+  <text x="314" y="411" class="mono sub-desc">webhook-secret</text>
+
+  <!-- Arrow: Secret Manager -> Cloud Run -->
+  <line x1="357" y1="352" x2="357" y2="326" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-gray)"/>
+
+  <!-- Artifact Registry Card -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="438" width="194" height="58" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(272, 450)">
+    <rect width="34" height="34" rx="8" fill="#e8f0fe"/>
+    <polygon points="17,7 26,12 26,22 17,27 8,22 8,12" fill="none" stroke="#4285f4" stroke-width="2"/>
+    <polyline points="8,12 17,17 26,12" fill="none" stroke="#1a73e8" stroke-width="1.8"/>
+    <line x1="17" y1="17" x2="17" y2="27" stroke="#1a73e8" stroke-width="1.8"/>
+  </g>
+  <text x="314" y="464" class="font sub-title">Artifact Registry</text>
+  <text x="314" y="479" class="mono sub-desc">$CLOUD_REPO (env var)</text>
+
+  <!-- Arrow: Cloud Run -> Agent Runtime -->
+  <line x1="454" y1="245" x2="538" y2="245" stroke="#1a73e8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="496" y="226" text-anchor="middle" class="font edge-label">OAuth2 ADC</text>
+  <text x="496" y="239" text-anchor="middle" class="mono sub-desc">:streamQuery</text>
+
+  <!-- ==================== 3. VERTEX AI AGENT RUNTIME ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="544" y="114" width="548" height="338" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-width="1.8"/>
+  </g>
+
+  <!-- Header Bar -->
+  <path d="M558 114 h520 a14 14 0 0 1 14 14 v44 h-548 v-44 a14 14 0 0 1 14 -14 z" fill="#e8f0fe"/>
+  <g transform="translate(560, 125)">
+    <rect width="34" height="34" rx="8" fill="#1a73e8"/>
+    <circle cx="17" cy="10.5" r="2.6" fill="#ffffff"/>
+    <circle cx="10.5" cy="22" r="2.6" fill="#ffffff"/>
+    <circle cx="23.5" cy="22" r="2.6" fill="#ffffff"/>
+    <line x1="17" y1="10.5" x2="10.5" y2="22" stroke="#ffffff" stroke-width="1.6"/>
+    <line x1="17" y1="10.5" x2="23.5" y2="22" stroke="#ffffff" stroke-width="1.6"/>
+    <line x1="10.5" y1="22" x2="23.5" y2="22" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+  <text x="604" y="139" class="font card-title">Agent Runtime (Gemini Enterprise)</text>
+  <text x="604" y="156" class="mono sub-desc">Root: penang_concierge · ADK 2.0 Python</text>
+
+  <!-- Gemini 4 Hydrogen Pill -->
+  <rect x="920" y="128" width="156" height="28" rx="14" fill="#ffffff" stroke="#8ab4f8" stroke-width="1.2"/>
+  <path d="M936 134l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7z" fill="#4285f4"/>
+  <text x="948" y="146" class="mono badge-text">gemini-4-hydrogen</text>
+
+  <!-- Guardrail Strip -->
+  <rect x="562" y="184" width="512" height="48" rx="10" fill="#fce8e6" stroke="#f28b82" stroke-width="1.2"/>
+  <g transform="translate(574, 194)">
+    <path d="M12 2L4 5.5v6c0 5.2 3.4 9.8 8 11.5 4.6-1.7 8-6.3 8-11.5v-6L12 2z" fill="#ea4335"/>
+    <path d="M9.5 12.2l1.8 1.8 3.6-4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="608" y="204" class="font guard-text">Responsibility Guardrail (before_model_callback)</text>
+  <text x="608" y="220" class="font guard-sub">Blocks prompt injection &amp; off-topic requests before invoking Gemini</text>
+
+  <!-- Sub-Agent 1 -->
+  <rect x="562" y="246" width="320" height="58" rx="10" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.2"/>
+  <rect x="562" y="246" width="5" height="58" rx="2.5" fill="#4285f4"/>
+  <text x="578" y="266" class="mono sub-title">makan_scout</text>
+  <text x="578" y="281" class="font sub-desc">Penang &amp; TAR UMT hawker stalls &amp; cafes</text>
+  <text x="578" y="295" class="mono sub-desc">search_penang_makan (+ Maps MCP)</text>
+
+  <!-- Sub-Agent 2 -->
+  <rect x="562" y="314" width="320" height="58" rx="10" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.2"/>
+  <rect x="562" y="314" width="5" height="58" rx="2.5" fill="#34a853"/>
+  <text x="578" y="334" class="mono sub-title">budget_vibe_guard</text>
+  <text x="578" y="349" class="font sub-desc">Halal / Veg safety · Rating &gt;= 4.3 · Live FX</text>
+  <text x="578" y="363" class="mono sub-desc">get_conversion_rate (MYR → SGD/USD)</text>
+
+  <!-- Sub-Agent 3 -->
+  <rect x="562" y="382" width="320" height="58" rx="10" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.2"/>
+  <rect x="562" y="382" width="5" height="58" rx="2.5" fill="#fbbc04"/>
+  <text x="578" y="402" class="mono sub-title">devfest_gt_buddy</text>
+  <text x="578" y="417" class="font sub-desc">Personalized DevFest George Town agenda</text>
+  <text x="578" y="431" class="mono sub-desc">search_devfest_agenda (Dec 12, TAR UMT)</text>
+
+  <!-- Right Tool Targets -->
+  <line x1="882" y1="275" x2="914" y2="275" stroke="#137333" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="920" y="251" width="154" height="48" rx="8" fill="#e6f4ea" stroke="#81c995" stroke-width="1"/>
+  <text x="997" y="271" text-anchor="middle" class="font sub-title">Penang Spots</text>
+  <text x="997" y="287" text-anchor="middle" class="font sub-desc">JSON / Maps MCP</text>
+
+  <line x1="882" y1="343" x2="914" y2="343" stroke="#137333" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="920" y="319" width="154" height="48" rx="8" fill="#e6f4ea" stroke="#81c995" stroke-width="1"/>
+  <text x="997" y="339" text-anchor="middle" class="font sub-title">Hexarate API</text>
+  <text x="997" y="355" text-anchor="middle" class="font sub-desc">Live FX Rates</text>
+
+  <line x1="882" y1="411" x2="914" y2="411" stroke="#137333" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="920" y="387" width="154" height="48" rx="8" fill="#fef7e0" stroke="#fdd663" stroke-width="1"/>
+  <text x="997" y="407" text-anchor="middle" class="font sub-title">DevFest GT 2026</text>
+  <text x="997" y="423" text-anchor="middle" class="font sub-desc">Official GDG Agenda</text>
+
+  <!-- ==================== 4. GOVERN & OBSERVE BAR (BOTTOM) ==================== -->
+  <line x1="640" y1="452" x2="640" y2="486" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-gray)"/>
+  <line x1="818" y1="452" x2="818" y2="486" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-gray)"/>
+  <line x1="990" y1="452" x2="990" y2="486" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-gray)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="544" y="492" width="548" height="68" rx="12" fill="#ffffff" stroke="#dadce0" stroke-width="1.2"/>
+  </g>
+
+  <!-- Item 1: Agent Registry -->
+  <g transform="translate(556, 510)">
+    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
+    <path d="M16 7l8 3.2v5.4c0 4.5-3.1 8.4-8 9.9-4.9-1.5-8-5.4-8-9.9v-5.4L16 7z" fill="none" stroke="#1a73e8" stroke-width="2"/>
+    <circle cx="16" cy="16" r="2.5" fill="#4285f4"/>
+  </g>
+  <text x="594" y="523" class="font sub-title">Agent Registry</text>
+  <text x="594" y="538" class="font sub-desc">Govern &amp; ID</text>
+
+  <!-- Item 2: Cloud Trace -->
+  <g transform="translate(698, 510)">
+    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
+    <rect x="6" y="8" width="12" height="3.5" rx="1.5" fill="#4285f4"/>
+    <rect x="11" y="14.5" width="14" height="3.5" rx="1.5" fill="#669df6"/>
+    <rect x="15" y="21" width="11" height="3.5" rx="1.5" fill="#1a73e8"/>
+  </g>
+  <text x="736" y="523" class="font sub-title">Cloud Trace</text>
+  <text x="736" y="538" class="font sub-desc">Agent spans</text>
+
+  <!-- Item 3: Cloud Logging -->
+  <g transform="translate(830, 510)">
+    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
+    <line x1="8" y1="11" x2="24" y2="11" stroke="#4285f4" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="8" y1="16.5" x2="21" y2="16.5" stroke="#669df6" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="8" y1="22" x2="18" y2="22" stroke="#1a73e8" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="868" y="523" class="font sub-title">Cloud Logging</text>
+  <text x="868" y="538" class="font sub-desc">Prompt logs</text>
+
+  <!-- Item 4: BigQuery -->
+  <g transform="translate(972, 510)">
+    <rect width="32" height="32" rx="7" fill="#e8f0fe"/>
+    <circle cx="14.5" cy="14.5" r="7.5" fill="none" stroke="#4285f4" stroke-width="2.2"/>
+    <rect x="10.5" y="14" width="2.2" height="4.5" fill="#34a853"/>
+    <rect x="13.5" y="11" width="2.2" height="7.5" fill="#34a853"/>
+    <rect x="16.5" y="13" width="2.2" height="5.5" fill="#34a853"/>
+    <line x1="20" y1="20" x2="25" y2="25" stroke="#1a73e8" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="1010" y="523" class="font sub-title">BigQuery</text>
+  <text x="1010" y="538" class="font sub-desc">Analytics</text>
+
+  <!-- Left Legend Note -->
+  <text x="26" y="526" class="font sub-title">Built with Agents CLI</text>
+  <text x="26" y="542" class="font sub-desc">Works with any AI agent:</text>
+  <text x="26" y="557" class="font sub-desc">Antigravity · Claude Code · Codex</text>
+</svg>

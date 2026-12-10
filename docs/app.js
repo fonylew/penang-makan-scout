@@ -56,17 +56,10 @@ function saveJson(key, value) {
 }
 
 /* ==========================================================================
-   Dark Mode Two-State Toggle (follows modern-web-guidance: dark-mode-toggle)
-   - Never retroactively removes stored value on matchMedia change
-   - Removes stored value when user toggles back to match current system scheme
-   - Syncs across tabs via window 'storage' event
+   Theme Toggle (defaults to Light theme; switches cleanly to Dark & syncs tabs)
    ========================================================================== */
 function getColorSchemeMeta() {
   return document.querySelector('meta[name="color-scheme"]');
-}
-
-function getSystemScheme() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function getStoredScheme() {
@@ -81,26 +74,24 @@ function getStoredScheme() {
 function applyScheme(value) {
   const meta = getColorSchemeMeta();
   if (meta) {
-    meta.content = value ?? "light dark";
+    meta.content = value ?? "light";
   }
 }
 
 els.themeToggle.addEventListener("click", () => {
-  const stored = getStoredScheme();
-  const rendered = stored ?? getSystemScheme();
+  const rendered = getStoredScheme() ?? "light";
   const target = rendered === "dark" ? "light" : "dark";
-  const system = getSystemScheme();
 
-  if (target === system) {
+  if (target === "light") {
     try {
       localStorage.removeItem(COLOR_SCHEME_KEY);
     } catch {}
-    applyScheme(null);
+    applyScheme("light");
   } else {
     try {
-      localStorage.setItem(COLOR_SCHEME_KEY, target);
+      localStorage.setItem(COLOR_SCHEME_KEY, "dark");
     } catch {}
-    applyScheme(target);
+    applyScheme("dark");
   }
 });
 
@@ -408,6 +399,21 @@ function renderBlock(block, idx) {
       copy.className = "hero-mascot-copy";
       copy.innerHTML = block.html;
       fig.append(img, copy);
+      return fig;
+    }
+    case "diagram": {
+      const fig = document.createElement("figure");
+      fig.className = "arch-figure";
+      const img = document.createElement("img");
+      img.src = block.src;
+      img.alt = block.alt;
+      img.decoding = "async";
+      fig.append(img);
+      if (block.caption) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = block.caption;
+        fig.append(cap);
+      }
       return fig;
     }
     case "agents": {

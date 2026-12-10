@@ -50,23 +50,10 @@ export const CODELAB_STEPS = [
         ]
       },
       {
-        type: "code",
-        label: "End-to-End Architecture",
-        lang: "text",
-        code: `Telegram User (@BotFather Bot)
-        │  HTTPS POST /webhook (X-Telegram-Bot-Api-Secret-Token)
-        ▼
-Cloud Run — Telegram Gateway (FastAPI + Secret Manager)
-        │  OAuth2 ADC (:streamQuery)
-        ▼
-Agent Runtime — penang_concierge (ADK Python · gemini-4-hydrogen)
-   ├── Responsibility Guardrail (before_model_callback)
-   ├── makan_scout         -> search_penang_makan (+ optional Google Maps MCP)
-   ├── budget_vibe_guard   -> rating/Halal filter + get_conversion_rate (Hexarate API)
-   └── devfest_gt_buddy    -> search_devfest_agenda (official Dec 12, 2026 schedule)
-        │
-        ▼
-Cloud Trace · Cloud Logging · BigQuery Agent Analytics · Agent Registry`
+        type: "diagram",
+        src: "./assets/architecture-diagram.svg",
+        alt: "Google Cloud architecture diagram showing Telegram Bot sending webhooks to Cloud Run Telegram Gateway backed by Secret Manager and Artifact Registry, calling Vertex AI Agent Runtime running penang_concierge with Gemini 4 Hydrogen, a Responsibility Guardrail callback, and three sub-agents (makan_scout, budget_vibe_guard, devfest_gt_buddy), connected to Agent Registry, Cloud Trace, Cloud Logging, and BigQuery Agent Analytics.",
+        caption: "End-to-end Google Cloud architecture: Telegram → Cloud Run Gateway (Secret Manager + Artifact Registry) → Agent Runtime (Gemini 4 Hydrogen + Guardrail + 3 Sub-Agents) → Agent Registry, Cloud Trace, Cloud Logging & BigQuery."
       },
       {
         type: "checklist",
@@ -86,7 +73,7 @@ Cloud Trace · Cloud Logging · BigQuery Agent Analytics · Agent Registry`
     blocks: [
       {
         type: "p",
-        html: `Before writing any agent code, install <code>google-agents-cli</code> and run its one-command setup to install the <strong>7 Agent Skills</strong> that supercharge Antigravity CLI (<code>agy</code>), Claude Code, or Codex.`
+        html: `Before writing any agent code, install <a href="https://google.github.io/agents-cli/" target="_blank" rel="noopener noreferrer"><strong>Agents CLI</strong></a> (<a href="https://github.com/google/agents-cli" target="_blank" rel="noopener noreferrer">github.com/google/agents-cli</a>) and run its one-command setup to install the <strong>7 official Agent Skills</strong>. Because Agent Skills follow an open standard, <strong>you can use them with any AI coding agent</strong> — Antigravity CLI (<code>agy</code>), Gemini CLI, Claude Code, Codex, Cursor, Windsurf, or others!`
       },
       {
         type: "h2",
@@ -127,6 +114,26 @@ gcloud services enable \\
         code: `uv tool install google-agents-cli
 uvx google-agents-cli setup
 agents-cli info`
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Works with ANY AI Coding Agent",
+        html: `<code>uvx google-agents-cli setup</code> installs 7 modular <strong>Agent Skills</strong> directly for your coding agent of choice — <strong>Antigravity CLI (<code>agy</code>), Gemini CLI, Claude Code, OpenAI Codex, Cursor, Windsurf</strong>, and more. Learn more in the <a href="https://google.github.io/agents-cli/" target="_blank" rel="noopener noreferrer">official Agents CLI documentation</a> or <a href="https://github.com/google/agents-cli" target="_blank" rel="noopener noreferrer">GitHub repository</a>.`
+      },
+      {
+        type: "table",
+        caption: "All 7 Agent Skills Installed by uvx google-agents-cli setup",
+        headers: ["#", "Skill Name", "What It Teaches Your AI Agent"],
+        rows: [
+          ["1", "google-agents-cli-workflow", "End-to-end spec-driven lifecycle (Phase 0 brainstorming → build → eval → deploy → observe), model selection & code preservation rules"],
+          ["2", "google-agents-cli-scaffold", "Scaffolding new or existing projects (scaffold create / enhance / upgrade), prototype-first flow, ADK Python & Go templates"],
+          ["3", "google-agents-cli-adk-code", "ADK 2.0 API patterns: agents, tools, callbacks, guardrails, session state, Graph Workflows, Live API & reference recipes"],
+          ["4", "google-agents-cli-eval", "Quality Flywheel: eval datasets, built-in & custom LLM-as-judge metrics, thresholds, failure analysis & regression comparison"],
+          ["5", "google-agents-cli-deploy", "Production deployment to Agent Runtime, Cloud Run, or GKE, Secret Manager, IAM roles, sizing, rollback & CI/CD pipelines"],
+          ["6", "google-agents-cli-publish", "Registering deployed agents (ADK or A2A) & MCP servers with Gemini and managing your fleet in Agent Registry"],
+          ["7", "google-agents-cli-observability", "Setting up Cloud Trace, prompt-response logging, Cloud Logging, BigQuery Agent Analytics & third-party telemetry"]
+        ]
       },
       {
         type: "callout",

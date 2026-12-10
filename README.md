@@ -15,20 +15,23 @@ Companion repository, interactive **Google Codelabs–style workshop guide**, re
 
 ## What You Will Build
 
-A production-ready, guarded **Multi-Agent Penang Makan Scout & DevFest George Town 2026 Concierge (`penang-makan-scout`)** — built with **Gemini 4 Hydrogen (`gemini-4-hydrogen`) + ADK 2.0 + `agents-cli` + Antigravity CLI (`agy`)**, evaluated with LLM-as-judge rubrics, deployed to **Google Cloud Agent Runtime**, and connected to **Telegram** via a **Cloud Run Webhook Gateway**.
+A production-ready, guarded **Multi-Agent Penang Makan Scout & DevFest George Town 2026 Concierge (`penang-makan-scout`)** — built with **Gemini 4 Hydrogen (`gemini-4-hydrogen`) + ADK 2.0 + [Agents CLI](https://google.github.io/agents-cli/) + Antigravity CLI (`agy`)**, evaluated with LLM-as-judge rubrics, deployed to **Google Cloud Agent Runtime**, and connected to **Telegram** via a **Cloud Run Webhook Gateway**.
 
-```mermaid
-flowchart LR
-    TG["Telegram User\n(@BotFather Bot)"] -->|HTTPS Webhook + Secret Token| CR["Cloud Run\nTelegram Gateway (FastAPI)"]
-    CR -->|OAuth2 ADC :streamQuery| AR["Agent Runtime\npenang_concierge\n(gemini-4-hydrogen)"]
-    AR --> GR{"Responsibility Guardrail\n(before_model_callback)"}
-    GR -->|Off-topic / Injection| REF["Polite Refusal"]
-    GR -->|Authorized Scope| R["Root Orchestrator"]
-    R --> A1["makan_scout\nPenang Hawker & Kopitiam"]
-    R --> A2["budget_vibe_guard\nHalal/Rating + Hexarate FX API"]
-    R --> A3["devfest_gt_buddy\nDevFest GT 2026 Agenda"]
-    AR -.-> OBS["Cloud Trace + Cloud Logging\n+ BigQuery Agent Analytics"]
-```
+![Penang Makan Scout — End-to-End Google Cloud Architecture](assets/architecture-diagram.svg)
+
+### Agents CLI & The 7 Installed Agent Skills (Works with Any AI Agent)
+
+Install **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https://github.com/google/agents-cli)) with `uvx google-agents-cli setup`. Its 7 modular **Agent Skills** work with **any AI coding agent** — **Antigravity CLI (`agy`), Gemini CLI, Claude Code, Codex, Cursor, Windsurf**, and more:
+
+| # | Skill | What It Covers |
+| :---: | :--- | :--- |
+| 1 | `google-agents-cli-workflow` | Spec-driven agent lifecycle (brainstorm → build → eval → deploy → observe) & code preservation rules |
+| 2 | `google-agents-cli-scaffold` | `scaffold create`, `scaffold enhance`, `scaffold upgrade` & prototype-first project setup |
+| 3 | `google-agents-cli-adk-code` | ADK 2.0 patterns: agents, tools, callbacks, guardrails, state, workflows & recipes |
+| 4 | `google-agents-cli-eval` | Quality Flywheel: datasets, built-in & custom LLM-as-judge metrics, thresholds & comparisons |
+| 5 | `google-agents-cli-deploy` | Agent Runtime, Cloud Run & GKE deployments, Secret Manager, IAM & CI/CD pipelines |
+| 6 | `google-agents-cli-publish` | Registering agents (ADK/A2A) & MCP servers with Gemini & Agent Registry |
+| 7 | `google-agents-cli-observability` | Cloud Trace, Cloud Logging, prompt-response logs & BigQuery Agent Analytics |
 
 ### Multi-Agent Responsibilities & Guardrails
 

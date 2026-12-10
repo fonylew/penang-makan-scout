@@ -97,6 +97,8 @@ penang-makan-scout/
 
 ## Quickstart (Workshop Attendees)
 
+> **DevFest Workshop Credits:** Attending live? Claim your workshop Google Cloud credits first at **[https://g.dev/ai/workshop](https://g.dev/ai/workshop)**.
+
 ### 1. Install & Configure `agents-cli` + Skills
 
 ```bash

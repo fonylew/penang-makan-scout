@@ -885,8 +885,8 @@ body {
   background: var(--warn-bg);
 }
 .callout.guardrail {
-  border-left-color: var(--danger);
-  background: var(--danger-bg);
+  border-left-color: var(--success);
+  background: var(--success-bg);
 }
 .callout-title {
   margin: 0 0 6px;

@@ -59,10 +59,20 @@ export const CODELAB_STEPS = [
         type: "checklist",
         id: "step0",
         items: [
-          "A Google Cloud project with billing enabled (or DevFest workshop credit)",
+          "A Google Cloud project with billing enabled (or redeemed DevFest workshop credit below)",
           "Terminal access with Python 3.11+, uv, gcloud CLI, and Antigravity CLI (agy)",
           "A Telegram account on your phone or desktop for Step 7 (@BotFather)"
         ]
+      },
+      {
+        type: "h2",
+        text: "Redeem Your DevFest Workshop Google Cloud Credits"
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Claim Free Google Cloud Credits Before Starting",
+        html: `Attending DevFest George Town 2026 in person? Redeem your workshop Google Cloud credits at <a href="https://g.dev/ai/workshop" target="_blank" rel="noopener noreferrer"><strong>https://g.dev/ai/workshop</strong></a> before moving to Step 2 so you can run <strong>Gemini 4 Hydrogen</strong>, <strong>Agent Runtime</strong>, and <strong>Cloud Run</strong> without using a personal credit card.`
       }
     ]
   },

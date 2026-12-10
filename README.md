@@ -95,6 +95,25 @@ penang-makan-scout/
 
 ---
 
+## Core Toolkit
+
+Use **Google Antigravity** or **any AI coding agent of your choice** (Gemini CLI, Claude Code, Codex, Cursor, Windsurf):
+
+- **[Agents CLI](https://google.github.io/agents-cli/)** ([GitHub](https://github.com/google/agents-cli)) — One-command CLI and 7 open-standard Agent Skills for scaffolding, evaluating, deploying, and observing Google Cloud agents.
+- **[ADK — Agent Development Kit](https://adk.dev/)** — Google's open-source framework (Python & Go) for building multi-agent architectures, tools, deterministic guardrails, and A2A endpoints.
+- **[Google Antigravity](https://antigravity.google/)** — Google's agentic IDE, CLI (`agy`), and SDK.
+
+### No Local Coding Agent? Use Antigravity in Google Cloud Shell!
+
+Don't have Antigravity installed locally? Launch **[Google Cloud Shell Editor](https://shell.cloud.google.com/?show=ide)** right in your browser:
+1. Redeem your DevFest workshop credits at **[https://g.dev/ai/workshop](https://g.dev/ai/workshop)**.
+2. Open **Cloud Shell Editor** in Google Cloud Console and click the **Antigravity** icon on the left sidebar.
+3. Select **Pay As You Go**, enter your **Google Cloud Project ID**, and click **Next** to use your workshop Cloud credits directly!
+
+![Antigravity in Google Cloud Shell Editor with Pay As You Go billing](assets/cloud-shell-antigravity.png)
+
+---
+
 ## Quickstart (Workshop Attendees)
 
 > **DevFest Workshop Credits:** Attending live? Claim your workshop Google Cloud credits first at **[https://g.dev/ai/workshop](https://g.dev/ai/workshop)**.

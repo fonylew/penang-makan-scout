@@ -513,6 +513,31 @@ function renderBlock(block, idx) {
       }
       return fig;
     }
+    case "toolkit": {
+      const grid = document.createElement("div");
+      grid.className = "toolkit-grid";
+      for (const item of block.items) {
+        const card = document.createElement("div");
+        card.className = "toolkit-card";
+        const h3 = document.createElement("h3");
+        h3.textContent = item.name;
+        const p = document.createElement("p");
+        p.textContent = item.desc;
+        const links = document.createElement("div");
+        links.className = "toolkit-links";
+        for (const l of item.links) {
+          const a = document.createElement("a");
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${l.label} ↗`;
+          links.append(a);
+        }
+        card.append(h3, p, links);
+        grid.append(card);
+      }
+      return grid;
+    }
     case "agents": {
       const grid = document.createElement("div");
       grid.className = "agent-grid";

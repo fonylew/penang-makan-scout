@@ -18,6 +18,42 @@ export const CODELAB_STEPS = [
       },
       {
         type: "h2",
+        text: "Core Toolkit (Official Websites)"
+      },
+      {
+        type: "p",
+        html: `This lab uses <strong>Antigravity</strong> — or <strong>any AI coding agent of your choice</strong> (Gemini CLI, Claude Code, Codex, Cursor, etc.) — paired with <strong>Agents CLI</strong> and <strong>ADK</strong>:`
+      },
+      {
+        type: "toolkit",
+        items: [
+          {
+            name: "Agents CLI",
+            desc: "CLI and 7 open-standard Agent Skills that guide any coding agent through scaffolding, running, evaluating, deploying, and observing Google Cloud agents.",
+            links: [
+              { label: "Official Docs", url: "https://google.github.io/agents-cli/" },
+              { label: "GitHub", url: "https://github.com/google/agents-cli" }
+            ]
+          },
+          {
+            name: "ADK (Agent Development Kit)",
+            desc: "Google's open-source framework (Python & Go) for building modular multi-agent systems, tools, deterministic guardrails, graph workflows, and A2A services.",
+            links: [
+              { label: "adk.dev", url: "https://adk.dev/" }
+            ]
+          },
+          {
+            name: "Google Antigravity",
+            desc: "Google's agentic IDE, CLI (agy), and SDK — install locally or launch directly inside Google Cloud Console via Cloud Shell Editor with zero local setup.",
+            links: [
+              { label: "antigravity.google", url: "https://antigravity.google/" },
+              { label: "Open Cloud Shell Editor", url: "https://shell.cloud.google.com/?show=ide" }
+            ]
+          }
+        ]
+      },
+      {
+        type: "h2",
         text: "What You Will Build: Penang Makan Scout + DevFest Buddy"
       },
       {
@@ -35,7 +71,7 @@ export const CODELAB_STEPS = [
           {
             name: "makan_scout",
             role: "Sub-Agent 1 · Food & Heritage",
-            desc: "Finds Penang & George Town hawker stalls, heritage kopitiams, and cafes near TAR UMT & Armenian Street (zero-key local tool + optional Google Maps MCP)."
+            desc: "Finds Penang & George Town hawker stalls, heritage kopitiams, and cafes near TAR UMT & Armenian Street (zero-key local tool + built-in Google Search & Google Maps grounding via AgentTool)."
           },
           {
             name: "budget_vibe_guard",
@@ -72,7 +108,30 @@ export const CODELAB_STEPS = [
         type: "callout",
         variant: "tip",
         title: "Claim Free Google Cloud Credits Before Starting",
-        html: `Attending DevFest George Town 2026 in person? Redeem your workshop Google Cloud credits at <a href="https://g.dev/ai/workshop" target="_blank" rel="noopener noreferrer"><strong>https://g.dev/ai/workshop</strong></a> before moving to Step 2 so you can run <strong>Gemini 4 Hydrogen</strong>, <strong>Agent Runtime</strong>, and <strong>Cloud Run</strong> without using a personal credit card.`
+        html: `Attending DevFest George Town 2026 in person? Redeem your workshop Google Cloud credits at <a href="https://g.dev/ai/workshop" target="_blank" rel="noopener noreferrer"><strong>https://g.dev/ai/workshop</strong></a> before moving to Step 2 so you can run <strong>Antigravity (Pay As You Go)</strong>, <strong>Gemini 4 Hydrogen</strong>, <strong>Agent Runtime</strong>, and <strong>Cloud Run</strong> using your workshop credits.`
+      },
+      {
+        type: "h2",
+        text: "No Coding Agent Installed? Use Antigravity in Cloud Shell!"
+      },
+      {
+        type: "p",
+        html: `Good news — you can use <strong>Antigravity</strong> or any coding agent you already love! If you don't have Antigravity installed on your laptop yet, you can launch <strong>Antigravity directly inside Google Cloud Console via Cloud Shell Editor</strong> and select <strong>Pay As You Go</strong> to bill tokens against your DevFest workshop Cloud credits:`
+      },
+      {
+        type: "ol",
+        items: [
+          `Open <a href="https://shell.cloud.google.com/?show=ide" target="_blank" rel="noopener noreferrer"><strong>Google Cloud Shell Editor</strong></a> in your browser (or click the Cloud Shell icon in the top-right of Google Cloud Console, then click <strong>Open Editor</strong>).`,
+          `Click the <strong>Antigravity</strong> icon in the left sidebar.`,
+          `Under <strong>Select Billing Model</strong>, choose <strong>Pay As You Go</strong> (so usage draws from your Google Cloud workshop credits instead of requiring a personal subscription).`,
+          `Enter your <strong>Google Cloud Project ID</strong> under <em>Provide Google Cloud Project</em> and click <strong>Next</strong>.`
+        ]
+      },
+      {
+        type: "diagram",
+        src: "./assets/cloud-shell-antigravity.png",
+        alt: "Google Cloud Shell Editor showing the Antigravity sidebar with Select Billing Model set to Pay As You Go and Provide Google Cloud Project below it",
+        caption: "Opening Antigravity inside Google Cloud Shell Editor and choosing Pay As You Go to use your DevFest workshop Google Cloud credits."
       }
     ]
   },
@@ -203,7 +262,7 @@ cd penang-makan-scout`
 Create a root orchestrator agent named 'penang_concierge' that helps DevFest George Town 2026 attendees with Penang food, currency conversion, and personalized DevFest schedules.
 
 Connect it to THREE specialist sub-agents:
-1. 'makan_scout': finds George Town & Tanjung Bungah hawker stalls, kopitiams, and heritage cafes (use a local Penang spots JSON tool from reference-agent/data/penang_makan_spots.json so it works reliably with zero API keys, with optional Google Maps MCP support).
+1. 'makan_scout': finds George Town & Tanjung Bungah hawker stalls, kopitiams, and heritage cafes (use a local Penang spots JSON tool from reference-agent/data/penang_makan_spots.json so it works reliably with zero API keys, plus built-in google_search and google_maps_grounding tools wrapped via AgentTool for live hours, ratings, and directions).
 2. 'budget_vibe_guard': filters out places with low ratings (< 4.3) or dietary mismatches (strictly enforce Halal / pork-free / vegetarian rules), and adds the tool get_conversion_rate(base, target) calling GET "https://hexarate.paikama.co/api/rates/latest/{base}?target={target}".
 3. 'devfest_gt_buddy': grounds answers in the official DevFest George Town 2026 agenda (Dec 12, 2026 at Block M, TAR UMT Penang Branch, from reference-agent/data/devfest_gt_2026_agenda.json) to personalize session plans by attendee interests.
 

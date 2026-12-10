@@ -1000,6 +1000,55 @@ body {
   color: var(--text-muted);
 }
 
+/* Toolkit Link Cards */
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+
+.toolkit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.toolkit-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.toolkit-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.toolkit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.toolkit-links a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.toolkit-links a:hover {
+  text-decoration: underline;
+}
+
 /* Key Takeaways 4-Pillar Grid */
 .takeaway-grid {
   display: grid;

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables & Secrets (NEVER commit credentials!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+*credentials*
+service-account*.json
+application_default_credentials.json
+!reference-agent/tests/eval/datasets/*.json
+!reference-agent/data/*.json
+
+# agents-cli build, deployment metadata & eval artifacts
+artifacts/
+deployment_metadata.json
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Local scaffolded workspace (if generated inside repo root)
+penang-makan-scout/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

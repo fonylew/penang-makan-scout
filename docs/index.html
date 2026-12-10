@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Welcome &amp; Architecture | DevFest George Town 2026 Codelab</title>
+  <meta name="description" content="Hands-on DevFest George Town 2026 codelab: Build, evaluate, guard, and deploy a multi-agent Penang Makan & DevFest Concierge with Agents CLI, Antigravity, Agent Runtime, and a Cloud Run Telegram Gateway.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#step-heading" class="skip-link visually-hidden">Skip to codelab step</a>
+
+  <!-- Top Bar (Google Codelabs Style) -->
+  <header class="topbar" id="topbar">
+    <div class="gdg-accent-bar" aria-hidden="true">
+      <span class="gdg-blue"></span>
+      <span class="gdg-red"></span>
+      <span class="gdg-yellow"></span>
+      <span class="gdg-green"></span>
+    </div>
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button
+          id="drawer-open"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Open codelab steps"
+          aria-expanded="false"
+          aria-controls="step-drawer"
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="brand">
+          <span class="brand-badge">GDG George Town</span>
+          <span class="brand-title">Build &amp; Deploy AI Agents with Agents CLI + Telegram</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="time-pill" aria-label="Estimated time remaining">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="time-remaining">75 min remaining</span>
+        </div>
+
+        <a
+          class="header-link"
+          href="https://gdg.community.dev/events/details/google-gdg-george-town-presents-devfest-george-town-2026/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          DevFest GT 2026
+        </a>
+
+        <button id="theme-toggle" class="icon-btn theme-toggle" type="button">
+          <span class="theme-option-dark">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option-light">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <!-- Responsive Stepper Sidebar (desktop) / Swipeable Top-Layer Drawer (mobile) -->
+    <div
+      id="step-drawer"
+      class="Drawer"
+      popover="manual"
+      role="dialog"
+      aria-label="Codelab steps"
+    >
+      <div class="Drawer-scroller">
+        <aside class="Drawer-sheet">
+          <div class="drawer-header">
+            <div>
+              <p class="drawer-eyebrow">DevFest George Town 2026</p>
+              <p class="drawer-subtitle">Workshop Companion Codelab</p>
+            </div>
+            <button id="drawer-close" class="icon-btn mobile-only" type="button" aria-label="Close codelab steps" autofocus>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <nav aria-label="Codelab steps" class="stepper-nav">
+            <ol id="step-list" class="step-list"></ol>
+          </nav>
+
+          <div class="drawer-footer">
+            <p>Speaker: <strong>Fon (Kamolphan Liwprasert)</strong></p>
+            <p class="muted">Google Developer Expert &middot; Cloud</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Main Codelab Card Area -->
+    <main id="main-content" class="main-content">
+      <article class="codelab-card" id="codelab-card">
+        <div class="step-meta-row">
+          <span class="step-pill" id="step-badge">Step 1 of 9</span>
+          <span class="duration-pill" id="step-duration">3 min</span>
+        </div>
+
+        <h1 id="step-heading" tabindex="-1">Loading codelab...</h1>
+
+        <div id="step-body" class="step-body"></div>
+
+        <nav class="step-footer-nav" aria-label="Step pagination">
+          <button id="prev-btn" class="nav-btn secondary" type="button">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Previous
+          </button>
+
+          <div class="step-counter" id="step-counter">1 / 9</div>
+
+          <button id="next-btn" class="nav-btn primary" type="button">
+            <span id="next-btn-label">Next</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </nav>
+      </article>
+
+      <footer class="site-footer">
+        <p>
+          DevFest George Town 2026 &middot; Block M, TAR UMT Penang Branch &middot;
+          Built for hands-on learning with <code>agents-cli</code>, ADK 2.0, Antigravity &amp; Cloud Run.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Accessible Toast Notifications Region (popover="manual" + aria-live fallback) -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+  <p class="visually-hidden">Screen reader announcements</p>
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

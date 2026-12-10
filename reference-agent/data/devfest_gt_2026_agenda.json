@@ -1,0 +1,157 @@
+{
+  "event": {
+    "name": "DevFest George Town 2026",
+    "organizer": "GDG George Town",
+    "date": "Saturday, December 12, 2026",
+    "time": "10:00 AM - 5:30 PM (GMT+8)",
+    "venue": "Block M, TAR UMT Penang Branch, 77 Lorong Lembah Permai 3, Tanjung Bungah, 11200 Penang, Malaysia",
+    "website": "https://gdg.community.dev/events/details/google-gdg-george-town-presents-devfest-george-town-2026/",
+    "themes": ["AI", "Google Cloud", "Antigravity", "ADK 2.0", "MCP", "Firebase", "Angular", "Kubernetes"]
+  },
+  "sessions": [
+    {
+      "time": "10:00 AM",
+      "type": "General",
+      "title": "Registration & Swag Claim",
+      "speaker": "GDG George Town Organizers",
+      "tags": ["registration", "check-in", "swag"],
+      "summary": "Check in at Block M, TAR UMT Penang Branch and collect your DevFest George Town 2026 swag."
+    },
+    {
+      "time": "11:00 AM",
+      "type": "General",
+      "title": "Opening Ceremony",
+      "speaker": "GDG George Town Organizers",
+      "tags": ["opening", "keynote", "community"],
+      "summary": "Welcome address kicking off DevFest George Town 2026."
+    },
+    {
+      "time": "11:30 AM",
+      "type": "Talk",
+      "title": "TorchTPU: Running Native PyTorch on TPUs",
+      "speaker": "Leong Lai Fong",
+      "tags": ["ai", "ml", "pytorch", "tpu", "cloud"],
+      "summary": "Discover how TorchTPU (open-source collaboration between Google and Meta) makes TPUs a native device inside PyTorch, bridging dynamic developer experience with static graph optimizations."
+    },
+    {
+      "time": "11:30 AM",
+      "type": "Workshop",
+      "title": "Building and Deploying AI Agents with Agents CLI and Antigravity",
+      "speaker": "Kamolphan Liwprasert (Fon)",
+      "tags": ["ai", "agents", "agents-cli", "antigravity", "adk", "cloud", "telegram", "agent-runtime"],
+      "summary": "Build and deploy AI agents on the Gemini Enterprise Agent Platform using Agents CLI and Antigravity. Covers sub-agent orchestration, guardrails, Agent Runtime, governance, observability, and deploying a Telegram Chatbot."
+    },
+    {
+      "time": "11:30 AM",
+      "type": "Workshop",
+      "title": "Zero to Deployed: Hands-on GCP with Antigravity",
+      "speaker": "Muhammad Saipul Rohman",
+      "tags": ["cloud", "gcp", "antigravity", "deployment", "hands-on"],
+      "summary": "Hands-on workshop taking code from zero to a fully deployed application on Google Cloud using Antigravity."
+    },
+    {
+      "time": "12:15 PM",
+      "type": "Talk",
+      "title": "Ship Agents Without Reading the Docs",
+      "speaker": "Joshua de Guzman",
+      "tags": ["ai", "agents", "agents-cli", "adk", "eval", "cloud-run"],
+      "summary": "Learn how Agents CLI wraps ADK with seven skill files so coding agents can scaffold, run, evaluate, and deploy agents from the terminal."
+    },
+    {
+      "time": "12:30 PM",
+      "type": "Workshop",
+      "title": "Build Rich Agentic Interfaces with ADK and A2UI",
+      "speaker": "Lim Shang Yi",
+      "tags": ["ai", "agents", "adk", "a2ui", "ui", "frontend"],
+      "summary": "Move beyond text-only walls of text and teach your AI agents to generate rich, interactive user interfaces safely using ADK and A2UI."
+    },
+    {
+      "time": "1:00 PM",
+      "type": "Talk",
+      "title": "Fake Docker in a Kubernetes Pod",
+      "speaker": "Hairizuan Noorazman",
+      "tags": ["cloud", "kubernetes", "docker", "ci-cd", "buildkit"],
+      "summary": "Run plain docker build commands inside a Kubernetes pod by integrating transparently with Kubernetes APIs and BuildKit."
+    },
+    {
+      "time": "1:00 PM",
+      "type": "Workshop",
+      "title": "Now You See Me: Deploying Your First AI Observability System",
+      "speaker": "Gregory Tan & Lancer",
+      "tags": ["ai", "security", "observability", "adk", "telemetry", "guardrails"],
+      "summary": "Defensive AI security hands-on workshop: trace prompts, tool calls, and agent behavior using Google ADK telemetry to detect prompt injection, memory poisoning, and anomalies."
+    },
+    {
+      "time": "1:45 PM",
+      "type": "General",
+      "title": "Lunch Break",
+      "speaker": "All Attendees",
+      "tags": ["lunch", "food", "networking", "break"],
+      "summary": "Recharge and network with speakers and fellow Penang developers."
+    },
+    {
+      "time": "2:45 PM",
+      "type": "Talk/Demo",
+      "title": "MCP? I hardly know her!",
+      "speaker": "Liu Weiyuan",
+      "tags": ["ai", "mcp", "adk", "adk-2.0", "google-maps", "supabase", "hitl"],
+      "summary": "Deep dive into Model Context Protocol (MCP) from local filesystem servers to remote Google Maps/Supabase MCP, FastMCP, and ADK 2.0 Graphing Flows & Human-in-the-Loop."
+    },
+    {
+      "time": "2:45 PM",
+      "type": "Workshop",
+      "title": "From Playground to Production: Taking a Google AI Studio Prototype into a Real App",
+      "speaker": "Damian Sire",
+      "tags": ["ai", "gemini", "ai-studio", "angular", "web", "production"],
+      "summary": "Turn a Google AI Studio prototype into a production Angular app on the Gemini API with server-side keys, streaming, structured output, and rate-limit handling."
+    },
+    {
+      "time": "2:45 PM",
+      "type": "Workshop",
+      "title": "Mastering Google Antigravity: IDE, CLI & SDK",
+      "speaker": "Kang Chien Loong",
+      "tags": ["antigravity", "skills", "cli", "sdk", "developer-tools"],
+      "summary": "Unlock the full Google Antigravity developer stack from IDE to CLI & SDK, and build custom reusable Agent Skills."
+    },
+    {
+      "time": "3:30 PM",
+      "type": "Talk/Demo",
+      "title": "Building Agentic AI Experiences with Google Maps Platform",
+      "speaker": "Louis Yoong",
+      "tags": ["ai", "gemini", "google-maps", "geospatial", "agents"],
+      "summary": "Combine Gemini AI with Google Maps Platform to build geospatial agentic experiences for weather, haze monitoring, and route planning."
+    },
+    {
+      "time": "3:45 PM",
+      "type": "Workshop",
+      "title": "Build Dynamic AI Apps: Decoupling Prompts with Firebase & Angular",
+      "speaker": "Connie Kar Yee Leung",
+      "tags": ["ai", "firebase", "angular", "remote-config", "web"],
+      "summary": "Decouple AI logic in Angular v21 with Firebase Server Prompt Templates and Remote Config real-time updates with zero redeployments."
+    },
+    {
+      "time": "3:45 PM",
+      "type": "Workshop",
+      "title": "The A to Z of Building AI Agents with Gemini and MongoDB",
+      "speaker": "Lai Kai Yong",
+      "tags": ["ai", "agents", "gemini", "mongodb", "langgraph", "memory"],
+      "summary": "Learn agent reasoning, tools, and memory architectures by building a technical documentation agent with MongoDB memory and LangGraph."
+    },
+    {
+      "time": "4:15 PM",
+      "type": "Talk",
+      "title": "Building an Intelligent Second Brain: Open Knowledge Format (OKF) Meets Google Gemini Neon",
+      "speaker": "Dr. Poo Kuan Hoong",
+      "tags": ["ai", "gemini", "okf", "knowledge-management", "productivity"],
+      "summary": "Architect a friction-free second brain pairing Open Knowledge Format (OKF) with Google Gemini Neon for automated tagging, research synthesis, and daily workflows."
+    },
+    {
+      "time": "5:00 PM",
+      "type": "General",
+      "title": "Closing & Community Networking",
+      "speaker": "GDG George Town Organizers",
+      "tags": ["closing", "networking", "community"],
+      "summary": "Closing remarks, group photo, and community networking."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ A lightweight, production-ready FastAPI webhook gateway that connects a **Telegr
 6. *(Optional)* Set quick commands by sending `/setcommands` to `@BotFather`, selecting your bot, and pasting:
    ```text
    start - Welcome & quick examples
+   agenda - Official 3-track DevFest George Town 2026 agenda
+   map - TAR UMT Penang campus map (Guard House to Block M)
    reset - Clear conversation history
    ```
 

@@ -235,35 +235,48 @@ Add a strict responsibility guardrail (before_model_callback + per-agent instruc
       },
       {
         type: "h2",
-        text: "Official DevFest George Town 2026 Agenda (Grounded in devfest_gt_buddy)"
+        text: "Official DevFest George Town 2026 3-Track Agenda & Campus Map"
       },
       {
         type: "p",
-        html: `Sourced directly from <a href="https://gdg.community.dev/events/details/google-gdg-george-town-presents-devfest-george-town-2026/" target="_blank" rel="noopener noreferrer">GDG George Town's official event page</a> (Saturday, Dec 12, 2026 &middot; TAR UMT Penang Branch):`
+        html: `Grounded in the official 3-track organizer schedule (<strong>Saturday, Dec 12, 2026, 10:00 AM - 5:40 PM UTC+8</strong> at <strong>Block M / Building 9, TAR UMT Penang</strong>). The Telegram Gateway also sends both official graphics automatically whenever someone asks about the agenda, tracks, or campus map!`
+      },
+      {
+        type: "diagram",
+        src: "./assets/devfest-gt-agenda.jpg",
+        alt: "Official DevFest George Town 2026 3-Track Agenda showing Track 1 Talks, Track 2 and Track 3 Workshops, and the Vibe Coding Lounge",
+        caption: "Official DevFest George Town 2026 3-Track Agenda (10:00 AM - 5:40 PM UTC+8) + Vibe Coding Lounge."
+      },
+      {
+        type: "diagram",
+        src: "./assets/devfest-gt-campus-map.jpg",
+        alt: "TAR UMT Penang Branch Campus Map showing route from the main Guard House to Block M (Building 9 Event Space) and the Canteen (Building 13)",
+        caption: "TAR UMT Penang Campus Map: Follow the path from Guard House to Block M (Building 9). Canteen is at Building 13."
       },
       {
         type: "table",
-        caption: "DevFest George Town 2026 - Official Schedule Highlights",
-        headers: ["Time", "Type", "Session", "Speaker"],
+        caption: "DevFest George Town 2026 - Official 3-Track Schedule",
+        headers: ["Time", "Track", "Duration", "Session", "Speaker"],
         rows: [
-          ["10:00 AM", "General", "Registration & Swag Claim", "GDG George Town"],
-          ["11:00 AM", "General", "Opening Ceremony", "GDG George Town"],
-          ["11:30 AM", "Talk", "TorchTPU: Running Native PyTorch on TPUs", "Leong Lai Fong"],
-          ["11:30 AM", "Workshop", "Building and Deploying AI Agents with Agents CLI and Antigravity", "Kamolphan Liwprasert (Fon)"],
-          ["11:30 AM", "Workshop", "Zero to Deployed: Hands-on GCP with Antigravity", "Muhammad Saipul Rohman"],
-          ["12:15 PM", "Talk", "Ship Agents Without Reading the Docs", "Joshua de Guzman"],
-          ["12:30 PM", "Workshop", "Build Rich Agentic Interfaces with ADK and A2UI", "Lim Shang Yi"],
-          ["1:00 PM", "Talk", "Fake Docker in a Kubernetes Pod", "Hairizuan Noorazman"],
-          ["1:00 PM", "Workshop", "Now You See Me: Deploying Your First AI Observability System", "Gregory Tan & Lancer"],
-          ["1:45 PM", "General", "Lunch Break", "All Attendees"],
-          ["2:45 PM", "Talk/Demo", "MCP? I hardly know her!", "Liu Weiyuan"],
-          ["2:45 PM", "Workshop", "From Playground to Production: Google AI Studio to Real App", "Damian Sire"],
-          ["2:45 PM", "Workshop", "Mastering Google Antigravity: IDE, CLI & SDK", "Kang Chien Loong"],
-          ["3:30 PM", "Talk/Demo", "Building Agentic AI Experiences with Google Maps Platform", "Louis Yoong"],
-          ["3:45 PM", "Workshop", "Decoupling Prompts with Firebase & Angular", "Connie Kar Yee Leung"],
-          ["3:45 PM", "Workshop", "The A to Z of Building AI Agents with Gemini and MongoDB", "Lai Kai Yong"],
-          ["4:15 PM", "Talk", "Building an Intelligent Second Brain: OKF Meets Gemini Neon", "Dr. Poo Kuan Hoong"],
-          ["5:00 PM", "General", "Closing & Networking", "GDG George Town"]
+          ["10:00 AM", "All Tracks", "1 hr", "Registration & Swag Claim", "GDG George Town"],
+          ["11:00 AM", "All Tracks", "30m", "Opening Ceremony", "GDG George Town"],
+          ["11:30 AM", "Track 1", "45m", "[Talk] TorchTPU: Running Native PyTorch on TPUs", "Leong Lai Fong"],
+          ["11:30 AM", "Track 2", "1 hr", "[Workshop] Building and Deploying AI Agents with Agents CLI and Antigravity", "Kamolphan Liwprasert (Fon)"],
+          ["11:30 AM", "Track 3", "1.5 hr", "[Workshop] Zero to Deployed: Hands-on GCP with Antigravity", "Muhammad Saipul Rohman"],
+          ["11:30 AM", "Lounge", "4.5 hr", "Vibe Coding Lounge (Win 5 Google AI Pro vouchers!)", "GDG George Town"],
+          ["12:15 PM", "Track 1", "45m", "[Talk] Ship Agents Without Reading the Docs", "Joshua de Guzman"],
+          ["12:30 PM", "Track 2", "75m", "[Workshop] Build Rich Agentic Interfaces with ADK and A2UI", "Lim Shang Yi"],
+          ["1:00 PM", "Track 1", "45m", "[Talk] Fake Docker in a Kubernetes Pod", "Hairizuan Noorazman"],
+          ["1:00 PM", "Track 3", "45m", "[Workshop] Now You See Me: Deploying Your First AI Observability System", "Gregory Tan & Lancer"],
+          ["1:45 PM", "All Tracks", "1 hr", "Lunch Break (Canteen at Building 13)", "All Attendees"],
+          ["2:45 PM", "Track 1", "45m", "[Talk/Demo] MCP? I hardly know her!", "Liu Weiyuan"],
+          ["2:45 PM", "Track 2", "1 hr", "[Workshop] From Playground to Production: Google AI Studio to Real App", "Damian Sire"],
+          ["2:45 PM", "Track 3", "1 hr", "[Workshop] Mastering Google Antigravity: IDE, CLI & SDK", "Kang Chien Loong"],
+          ["3:30 PM", "Track 1", "45m", "[Talk/Demo] Building Agentic AI Experiences with Google Maps Platform", "Louis Yoong"],
+          ["3:45 PM", "Track 2", "75m", "[Workshop] Build Dynamic AI Apps: Decoupling Prompts with Firebase & Angular", "Connie Kar Yee Leung"],
+          ["3:45 PM", "Track 3", "75m", "[Workshop] The A to Z of Building AI Agents with Gemini and MongoDB", "Lai Kai Yong"],
+          ["4:15 PM", "Track 1", "45m", "[Talk] Building an Intelligent Second Brain: OKF Meets Google Gemini Neon", "Dr. Poo Kuan Hoong"],
+          ["5:10 PM", "All Tracks", "30m", "Closing & Networking (ends 5:40 PM)", "GDG George Town"]
         ]
       },
       {
@@ -499,6 +512,8 @@ agents-cli run \\
         label: "BotFather /setcommands payload",
         lang: "text",
         code: `start - Welcome & quick DevFest George Town examples
+agenda - View the official 3-track DevFest George Town agenda
+map - View the TAR UMT Penang campus map (Guard House to Block M)
 reset - Clear conversation history and start fresh`
       },
       {

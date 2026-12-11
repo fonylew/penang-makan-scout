@@ -14,11 +14,14 @@ Security & Production Features:
 
 from __future__ import annotations
 
+import html
 import json
 import logging
 import os
+import re
 import secrets
 import uuid
+from pathlib import Path
 from typing import Any
 
 import google.auth
@@ -43,14 +46,44 @@ AGENT_RUNTIME_LOCATION = os.getenv("AGENT_RUNTIME_LOCATION", "us-central1").stri
 AGENT_CLOUD_RUN_URL = os.getenv("AGENT_CLOUD_RUN_URL", "").strip().rstrip("/")
 ADK_APP_NAME = os.getenv("ADK_APP_NAME", "app").strip()
 
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+AGENDA_IMAGE = ASSETS_DIR / "devfest-gt-agenda.jpg"
+CAMPUS_MAP_IMAGE = ASSETS_DIR / "devfest-gt-campus-map.jpg"
+
+AGENDA_CAPTION = (
+    "📅 *DevFest George Town 2026 - Official 3-Track Agenda*\n"
+    "10:00 AM - 5:40 PM (UTC+8) | Sat, 12 Dec 2026 | TAR UMT Penang\n"
+    "• Track 1: Talks & Demos\n"
+    "• Track 2 & Track 3: Hands-on Workshops\n"
+    "• Vibe Coding Lounge (4.5 hrs): Win 5 Google AI Pro vouchers!"
+)
+
+CAMPUS_MAP_CAPTION = (
+    "🗺️ *TAR UMT Penang - Venue Guide (Campus Map)*\n"
+    "• Event Space: *Block M (Building 9)*\n"
+    "• Directions: From the Guard House, turn right then head straight north to Building 9.\n"
+    "• Canteen: *Building 13* (west side)\n"
+    "• Google Maps: Search `Block M TAR UMT Penang`"
+)
+
+_MAP_QUERY_RE = re.compile(
+    r"\b(map|venue|campus|block\s*m|guard\s*house|canteen|where\s+is|directions?|location|building|tar\s*umt)\b",
+    re.IGNORECASE,
+)
+_AGENDA_QUERY_RE = re.compile(
+    r"\b(agenda|schedule|track\s*[123]?|tracks|timetable|session|sessions|speaker|speakers|devfest|event|workshop|lounge|closing)\b",
+    re.IGNORECASE,
+)
+
 WELCOME_TEXT = (
     "👋 Selamat datang to **DevFest George Town 2026**!\n\n"
-    "I'm your **Penang Makan & DevFest Concierge** powered by ADK + Agents CLI.\n"
+    "I'm your **Penang Makan Scout & DevFest Concierge** powered by Gemini 4 Hydrogen + ADK + Agents CLI.\n"
     "Try asking me:\n"
     "• _\"Build my DevFest agenda for AI Agents and MCP\"_\n"
-    "• _\"Find a Halal kopitiam near TAR UMT under RM 30 and convert to SGD\"_\n"
-    "• _\"What time is Fon's Agents CLI workshop?\"_\n\n"
-    "Commands: /start | /reset"
+    "• _\"Which track is Fon's workshop on?\"_\n"
+    "• _\"Where is Block M on the TAR UMT campus map?\"_\n"
+    "• _\"Find a Halal kopitiam near TAR UMT under RM 30 and convert to SGD\"_\n\n"
+    "Quick commands: /agenda | /map | /reset | /start"
 )
 
 app = FastAPI(title="DevFest George Town Telegram Gateway", version="1.0.0")
@@ -198,36 +231,174 @@ async def _send_telegram_action(chat_id: int, action: str = "typing") -> None:
         await client.post(url, json={"chat_id": chat_id, "action": action})
 
 
+def _markdown_to_telegram_html(text: str) -> str:
+    """Convert standard LLM Markdown to Telegram-supported HTML.
+
+    Telegram's legacy 'Markdown' mode fails (400) on **bold**, ### headings,
+    snake_case underscores, and links, causing raw Markdown syntax to appear.
+    HTML mode only requires escaping &, <, > and reliably renders rich text.
+    """
+    placeholders: list[str] = []
+
+    def _store(html_snippet: str) -> str:
+        token = f"\x00PH{len(placeholders)}\x00"
+        placeholders.append(html_snippet)
+        return token
+
+    # 1. Extract fenced code blocks first so inner content is untouched
+    def _replace_code_block(match: re.Match[str]) -> str:
+        code = html.escape(match.group(1).strip("\n"))
+        return _store(f"<pre><code>{code}</code></pre>")
+
+    text = re.sub(r"```(?:[a-zA-Z0-9_+-]+)?\n(.*?)```", _replace_code_block, text, flags=re.S)
+
+    # 2. Extract inline code spans
+    def _replace_inline_code(match: re.Match[str]) -> str:
+        code = html.escape(match.group(1))
+        return _store(f"<code>{code}</code>")
+
+    text = re.sub(r"`([^`\n]+)`", _replace_inline_code, text)
+
+    # 3. Extract Markdown links [label](url) before escaping & inline formatting
+    def _replace_link(match: re.Match[str]) -> str:
+        label = html.escape(match.group(1))
+        href = html.escape(match.group(2), quote=True)
+        return _store(f'<a href="{href}">{label}</a>')
+
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", _replace_link, text)
+
+    # 4. Escape raw HTML characters in the remaining text
+    text = html.escape(text)
+
+    # 5. Block-level formatting (headings, horizontal rules, bullets, blockquotes)
+    lines: list[str] = []
+    for line in text.splitlines():
+        if re.match(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$", line):
+            lines.append("──────────")
+            continue
+        heading = re.match(r"^\s*#{1,6}\s+(.*)$", line)
+        if heading:
+            lines.append(f"<b>{heading.group(1).strip()}</b>")
+            continue
+        quote = re.match(r"^\s*&gt;\s?(.*)$", line)
+        if quote:
+            lines.append(f"<blockquote>{quote.group(1)}</blockquote>")
+            continue
+        bullet = re.match(r"^(\s*)[*-]\s+(.*)$", line)
+        if bullet:
+            lines.append(f"{bullet.group(1)}• {bullet.group(2)}")
+            continue
+        lines.append(line)
+    text = "\n".join(lines)
+
+    # 6. Inline formatting: bold, strikethrough, italic (avoiding snake_case underscores)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text, flags=re.S)
+    text = re.sub(r"__(.+?)__", r"<b>\1</b>", text, flags=re.S)
+    text = re.sub(r"~~(.+?)~~", r"<s>\1</s>", text, flags=re.S)
+    text = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<i>\1</i>", text)
+    text = re.sub(r"(?<!\w)_([^_\n]+?)_(?!\w)", r"<i>\1</i>", text)
+
+    # 7. Restore protected placeholders
+    for idx, snippet in enumerate(placeholders):
+        text = text.replace(f"\x00PH{idx}\x00", snippet)
+
+    return text
+
+
+def _chunk_text(text: str, max_len: int = 3800) -> list[str]:
+    """Split long replies on newline boundaries before HTML conversion."""
+    if not text:
+        return ["(empty)"]
+    if len(text) <= max_len:
+        return [text]
+    chunks: list[str] = []
+    remaining = text
+    while remaining:
+        if len(remaining) <= max_len:
+            chunks.append(remaining)
+            break
+        split_at = remaining.rfind("\n", 0, max_len)
+        if split_at <= 0:
+            split_at = max_len
+        chunks.append(remaining[:split_at].rstrip())
+        remaining = remaining[split_at:].lstrip("\n")
+    return chunks
+
+
 async def _send_telegram_message(chat_id: int, text: str) -> None:
     if not TELEGRAM_BOT_TOKEN:
         logger.error("TELEGRAM_BOT_TOKEN is not configured!")
         return
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    # Telegram hard limit is 4096 characters per message
-    max_len = 4000
-    segments = [text[i : i + max_len] for i in range(0, len(text), max_len)] or ["(empty)"]
+    segments = _chunk_text(text, max_len=3800)
 
     async with httpx.AsyncClient(timeout=15.0) as client:
         for segment in segments:
+            html_segment = _markdown_to_telegram_html(segment)
             resp = await client.post(
                 url,
-                json={"chat_id": chat_id, "text": segment, "parse_mode": "Markdown"},
+                json={
+                    "chat_id": chat_id,
+                    "text": html_segment,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": True,
+                },
             )
-            # Retry as plain text if Markdown entities fail to parse
+            # Retry as plain text if HTML entities ever fail to parse
             if resp.status_code == 400:
+                logger.warning("Telegram HTML parse failed (%s); falling back to plain text", resp.text)
                 await client.post(url, json={"chat_id": chat_id, "text": segment})
+
+
+async def _send_telegram_photo(chat_id: int, image_path: Path, caption: str) -> None:
+    """Send a local bundled image (agenda or campus map) to Telegram via sendPhoto."""
+    if not TELEGRAM_BOT_TOKEN or not image_path.exists():
+        logger.warning("Skipping sendPhoto (missing token or file %s)", image_path)
+        return
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto"
+    async with httpx.AsyncClient(timeout=25.0) as client:
+        with image_path.open("rb") as fh:
+            files = {"photo": (image_path.name, fh, "image/jpeg")}
+            resp = await client.post(
+                url,
+                data={"chat_id": str(chat_id), "caption": caption, "parse_mode": "Markdown"},
+                files=files,
+            )
+            if resp.status_code == 400:
+                fh.seek(0)
+                await client.post(
+                    url,
+                    data={"chat_id": str(chat_id), "caption": caption},
+                    files={"photo": (image_path.name, fh, "image/jpeg")},
+                )
 
 
 async def _handle_message(chat_id: int, text: str) -> None:
     stripped = text.strip()
-    if stripped == "/start":
+    lower = stripped.lower()
+
+    if lower == "/start":
         await _send_telegram_message(chat_id, WELCOME_TEXT)
         return
-    if stripped == "/reset":
+    if lower == "/agenda":
+        await _send_telegram_photo(chat_id, AGENDA_IMAGE, AGENDA_CAPTION)
+        return
+    if lower in ("/map", "/venue"):
+        await _send_telegram_photo(chat_id, CAMPUS_MAP_IMAGE, CAMPUS_MAP_CAPTION)
+        return
+    if lower == "/reset":
         _CHAT_SESSIONS.pop(chat_id, None)
         await _send_telegram_message(chat_id, "🔄 Session cleared! Ask me anything about DevFest George Town 2026 or Penang food.")
         return
+
+    # Hardcoded default visual helpers from gateway when user asks about the event or venue
+    wants_map = bool(_MAP_QUERY_RE.search(stripped))
+    wants_agenda = bool(_AGENDA_QUERY_RE.search(stripped))
+    if wants_map:
+        await _send_telegram_photo(chat_id, CAMPUS_MAP_IMAGE, CAMPUS_MAP_CAPTION)
+    if wants_agenda:
+        await _send_telegram_photo(chat_id, AGENDA_IMAGE, AGENDA_CAPTION)
 
     await _send_telegram_action(chat_id, "typing")
     try:

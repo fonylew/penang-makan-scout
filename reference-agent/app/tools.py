@@ -140,17 +140,19 @@ def search_devfest_agenda(
     topic: str = "",
     speaker: str = "",
     session_type: str = "",
+    track: str = "",
 ) -> dict[str, Any]:
-    """Search the official DevFest George Town 2026 agenda, speakers, and venue details.
+    """Search the official DevFest George Town 2026 3-track agenda, speakers, and campus map details.
 
     Args:
         topic: Optional topic/interest keyword (e.g. "agents", "mcp", "antigravity",
-            "tpu", "observability", "firebase", "maps", "kubernetes", "lunch").
+            "tpu", "observability", "firebase", "maps", "kubernetes", "lunch", "vibe coding").
         speaker: Optional speaker name filter (e.g. "Fon", "Kamolphan", "Joshua", "Leong").
-        session_type: Optional type filter ("Talk", "Workshop", "Talk/Demo", "General").
+        session_type: Optional type filter ("Talk", "Workshop", "Talk/Demo", "Lounge", "General").
+        track: Optional track filter ("Track 1", "Track 2", "Track 3", "Vibe Coding Lounge").
 
     Returns:
-        Event metadata plus matching DevFest George Town 2026 sessions.
+        Event metadata (including TAR UMT campus directions) plus matching DevFest George Town 2026 sessions.
     """
     data = _load_json("devfest_gt_2026_agenda.json")
     event = data["event"]
@@ -159,10 +161,13 @@ def search_devfest_agenda(
     topic_q = topic.strip().lower()
     speaker_q = speaker.strip().lower()
     type_q = session_type.strip().lower()
+    track_q = track.strip().lower()
 
     matched = []
     for session in sessions:
         if type_q and type_q not in session["type"].lower():
+            continue
+        if track_q and track_q not in session.get("track", "").lower():
             continue
         if speaker_q and speaker_q not in session["speaker"].lower():
             continue
@@ -173,6 +178,7 @@ def search_devfest_agenda(
                     session["speaker"],
                     session["summary"],
                     session["time"],
+                    session.get("track", ""),
                     " ".join(session.get("tags", [])),
                 ]
             ).lower()
@@ -181,7 +187,7 @@ def search_devfest_agenda(
         matched.append(session)
 
     # If filters were empty or too specific, return the full schedule so the agent can personalize
-    if not matched and not speaker_q and not type_q:
+    if not matched and not speaker_q and not type_q and not track_q:
         matched = sessions
 
     return {

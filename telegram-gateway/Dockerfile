@@ -9,6 +9,7 @@ RUN adduser --disabled-password --gecos "" appuser && \
     chown -R appuser:appuser /app
 
 COPY main.py .
+COPY assets/ ./assets/
 
 USER appuser
 

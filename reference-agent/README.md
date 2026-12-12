@@ -8,7 +8,7 @@ This directory contains the complete reference implementation for the **Penang M
 
 ```text
 penang_concierge (root orchestrator + responsibility_guardrail_callback, gemini-4-hydrogen)
-├── makan_scout         -> search_penang_makan (local JSON + optional Google Maps MCP)
+├── makan_scout         -> search_penang_makan (local JSON) + google_search & google_maps_grounding (via AgentTool)
 ├── budget_vibe_guard   -> rating >= 4.3, Halal/vegetarian guardrails, get_conversion_rate (Hexarate API)
 └── devfest_gt_buddy    -> search_devfest_agenda (official Dec 12, 2026 DevFest George Town agenda)
 ```
@@ -20,7 +20,7 @@ penang_concierge (root orchestrator + responsibility_guardrail_callback, gemini-
 agents-cli scaffold create penang-makan-scout --agent adk_python --prototype
 cd penang-makan-scout
 
-# 2. Configure .env (gitignored — NEVER commit secrets!)
+# 2. Configure .env (gitignored - NEVER commit secrets!)
 cp ../reference-agent/.env.example .env
 # Edit .env with your GOOGLE_CLOUD_PROJECT and keep GOOGLE_CLOUD_LOCATION=global for gemini-4-hydrogen
 

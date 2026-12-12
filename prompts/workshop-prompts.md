@@ -1,10 +1,10 @@
-# Antigravity CLI (`agy`) Workshop Prompts — DevFest George Town 2026
+# Antigravity CLI (`agy`) Workshop Prompts - DevFest George Town 2026
 
 Copy and paste these prompts directly into **Antigravity CLI (`agy`)** during the workshop.
 
 ---
 
-## Prompt 1 — Build & Scaffold the Multi-Agent System with Gemini 4 Hydrogen (Slide 20 / Lab 2)
+## Prompt 1 - Build & Scaffold the Multi-Agent System with Gemini 4 Hydrogen (Slide 20 / Lab 2)
 
 ```text
 /plan Use agents-cli to scaffold a multi-agent system named 'penang-makan-scout' as a Python ADK prototype using gemini-4-hydrogen (with GOOGLE_CLOUD_LOCATION=global).
@@ -12,7 +12,7 @@ Copy and paste these prompts directly into **Antigravity CLI (`agy`)** during th
 Create a root orchestrator agent named 'penang_concierge' that helps DevFest George Town 2026 attendees with Penang food, currency conversion, and personalized DevFest schedules.
 
 Connect it to THREE specialist sub-agents:
-1. 'makan_scout': finds George Town & Tanjung Bungah hawker stalls, kopitiams, and heritage cafes (use a local Penang spots JSON tool so it works reliably with zero API keys, with optional Google Maps MCP support).
+1. 'makan_scout': finds George Town & Tanjung Bungah hawker stalls, kopitiams, and heritage cafes (use a local Penang spots JSON tool so it works reliably with zero API keys, plus built-in `google_search` and `google_maps_grounding` tools wrapped via `AgentTool` for live hours, ratings, and directions).
 2. 'budget_vibe_guard': filters out places with low ratings (< 4.3) or dietary mismatches (strictly enforce Halal / pork-free / vegetarian rules), and adds the tool `get_conversion_rate(base, target)` calling GET "https://hexarate.paikama.co/api/rates/latest/{base}?target={target}".
 3. 'devfest_gt_buddy': grounds answers in the official DevFest George Town 2026 agenda (Dec 12, 2026 at Block M, TAR UMT Penang Branch, from https://gdg.community.dev/events/details/google-gdg-george-town-presents-devfest-george-town-2026/) to personalize session plans by attendee interests.
 
@@ -21,7 +21,7 @@ Add a strict responsibility guardrail (`before_model_callback` + per-agent instr
 
 ---
 
-## Prompt 2 — Smoke Test Locally (Lab 3)
+## Prompt 2 - Smoke Test Locally (Lab 3)
 
 ```text
 Smoke test 'penang-makan-scout' using `agents-cli run -v` across three scenarios:
@@ -34,7 +34,7 @@ Confirm that sub-agent delegation works, live exchange rates are fetched, and th
 
 ---
 
-## Prompt 3 — Evaluate with `agents-cli eval` (Lab 4)
+## Prompt 3 - Evaluate with `agents-cli eval` (Lab 4)
 
 ```text
 Use the agents-cli eval workflow to create `tests/eval/datasets/devfest-gt-dataset.json` and `tests/eval/eval_config.yaml` with 4 eval cases:
@@ -48,7 +48,7 @@ Include `multi_turn_task_success`, `multi_turn_tool_use_quality`, and a custom L
 
 ---
 
-## Prompt 4 — Scale & Deploy to Agent Runtime (Slide 31 / Lab 5)
+## Prompt 4 - Scale & Deploy to Agent Runtime (Slide 31 / Lab 5)
 
 ```text
 Enhance this project for Google Cloud Agent Runtime deployment using `agents-cli scaffold enhance . --deployment-target agent_runtime`.
@@ -57,7 +57,7 @@ Show me the deployment plan and confirm `GOOGLE_CLOUD_LOCATION=global` (for gemi
 
 ---
 
-## Prompt 5 — Deploy Telegram Bot Gateway on Cloud Run (Lab 7)
+## Prompt 5 - Deploy Telegram Bot Gateway on Cloud Run (Lab 7)
 
 ```text
 Using the `telegram-gateway/` FastAPI service, guide me step-by-step to:
@@ -68,7 +68,7 @@ Using the `telegram-gateway/` FastAPI service, guide me step-by-step to:
 
 ---
 
-## Prompt 6 — Govern & Observe (Lab 8)
+## Prompt 6 - Govern & Observe (Lab 8)
 
 ```text
 Show me how to:
